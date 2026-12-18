@@ -234,12 +234,16 @@ a.chip:active { transform: scale(0.985); }
 .equipo-port b { display: block; color: var(--tinta); }
 .equipo-port small { color: var(--tinta2); font-size: 14px; }
 .portada .profe { color: var(--tinta2); font-size: 14px; margin-top: 14px; }
-.ruta-port { list-style: none; margin: 0; padding: 26px 24px; position: relative; display: grid; gap: 18px; align-content: center; background: rgba(249, 250, 246, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(195, 204, 191, 0.78); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); border-radius: var(--r); }
-.ruta-port::before { content: ""; position: absolute; left: 48px; top: 44px; bottom: 44px; width: 4px; background: var(--linea); border-radius: 3px; }
-.ruta-port a { position: relative; display: flex; gap: 14px; align-items: center; color: var(--tinta); font-weight: 700; font-size: 17px; text-decoration: none; transition: transform .15s ease, color .15s ease; }
-.ruta-port a:hover { color: var(--azul); transform: translateX(2px); }
-.ruta-port a:hover span:last-child { text-decoration: underline; }
-.ruta-port .num { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--c); color: var(--n, #fff); font: 800 20px "Bricolage Grotesque", sans-serif; flex: none; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25), 0 6px 14px rgba(22, 35, 59, 0.10); }
+.ruta-port { list-style: none; margin: 0; padding: 20px 22px; position: relative; display: grid; gap: 6px; align-content: center; background: rgba(249, 250, 246, 0.72); backdrop-filter: blur(10px) saturate(115%); -webkit-backdrop-filter: blur(10px) saturate(115%); border: 1px solid rgba(195, 204, 191, 0.78); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 6px 20px rgba(22, 35, 59, 0.04); border-radius: var(--r); }
+.ruta-port::before { content: ""; position: absolute; left: 52px; top: 49px; bottom: 49px; width: 2px; border-radius: 2px; background: var(--linea); background: linear-gradient(to bottom, color-mix(in srgb, var(--azul) 35%, var(--linea)), color-mix(in srgb, var(--verde) 35%, var(--linea)), color-mix(in srgb, var(--tinta) 30%, var(--linea))); opacity: .55; z-index: 0; pointer-events: none; }
+.ruta-port li { position: relative; }
+.ruta-port a { position: relative; display: flex; gap: 14px; align-items: center; padding: 8px 12px 8px 10px; border-radius: 14px; border: 1px solid transparent; color: var(--tinta); font-weight: 700; font-size: 16.5px; line-height: 1.25; text-decoration: none; transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .16s ease; }
+.ruta-port a:hover { background: rgba(255, 255, 255, 0.72); border-color: rgba(195, 204, 191, 0.75); border-color: color-mix(in srgb, var(--c, var(--tinta2)) 30%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 14px rgba(22, 35, 59, 0.05); color: var(--tinta); transform: translateX(2px); }
+.ruta-port a:active { transform: scale(0.985); }
+.ruta-port .num { position: relative; z-index: 1; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; flex: none; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--c, var(--tinta2)) 14%, rgba(255, 255, 255, 0.72)); border: 1px solid rgba(195, 204, 191, 0.72); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 32%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 12px rgba(22, 35, 59, 0.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 12px color-mix(in srgb, var(--c, var(--tinta2)) 10%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ct, var(--c, var(--tinta))); font: 800 17px "Bricolage Grotesque", sans-serif; font-variant-numeric: tabular-nums; transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
+.ruta-port a:hover .num { background: var(--c, var(--tinta)); border-color: transparent; color: var(--n, #fff); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px rgba(22, 35, 59, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px color-mix(in srgb, var(--c, var(--tinta)) 28%, transparent); }
+.ruta-port .ir-r { margin-left: auto; color: var(--tinta2); font-weight: 700; opacity: .55; flex: none; transition: transform .18s ease, color .18s ease, opacity .18s ease; }
+.ruta-port a:hover .ir-r { color: var(--ct, var(--c, var(--tinta))); opacity: 1; transform: translateX(3px); }
 
 /* ---------- Índice ---------- */
 .indice { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
@@ -398,7 +402,7 @@ a.chip:active { transform: scale(0.985); }
   .pie-nav { background: var(--papel); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .tarjeta, .actividad, .card-i, .dia, .ficha div, .prompts li, .semaforo .luz, .portada, .cierre, .btn-enfoque { background: var(--blanco); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .reproductor, .ruta-port, .ideas .tarjeta { background: var(--hoja); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .nav .ico-nav, .nav .num, .nav .num.sub, .card-i .ico-card, .extras .card-i .circ, .cab .ico { background: var(--hoja); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav .ico-nav, .nav .num, .nav .num.sub, .card-i .ico-card, .extras .card-i .circ, .cab .ico, .ruta-port .num { background: var(--hoja); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .nav a[aria-current="page"] .ico-nav, .nav a[aria-current="page"] .num, .nav a[aria-current="page"] .num.sub { background: var(--c, var(--tinta)); }
   .tabla, .tabla-wrap { background: var(--blanco); }
   .toast { background: var(--tinta); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -412,7 +416,7 @@ a.chip:active { transform: scale(0.985); }
   .lateral, .pie-nav, .barra-movil, .velo, .saltar, .prog-movil, .btn-enfoque, .toast, .pie-lat { display: none !important; }
   .app, body.enfoque .app { display: block; }
   .contenido { padding: 0; max-width: none; }
-  .tarjeta, .actividad, .portada, .cierre, .ruta-port, .ideas .tarjeta, .card-i, .dia, .ficha div, .prompts li, .tabla-wrap, .cab .ico, .card-i .ico-card, .extras .card-i .circ { background: #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
+  .tarjeta, .actividad, .portada, .cierre, .ruta-port, .ideas .tarjeta, .card-i, .dia, .ficha div, .prompts li, .tabla-wrap, .cab .ico, .card-i .ico-card, .extras .card-i .circ, .ruta-port .num { background: #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
   .pantalla[hidden] { display: block !important; }
   .pantalla { break-after: page; animation: none !important; }
   .pantalla:last-of-type { break-after: auto; }
@@ -535,11 +539,11 @@ a.chip:active { transform: scale(0.985); }
       <p class="profe">Profesor Mario Fernando Solarte · Diciembre de 2026</p>
     </div>
     <ol class="ruta-port" aria-label="Las cinco competencias">
-      <li><a href="#/comunicacion"><span class="num" style="--c:var(--azul)">1</span><span>Comunicación efectiva</span></a></li>
-      <li><a href="#/herramientas"><span class="num" style="--c:var(--naranja);--n:var(--tinta)">2</span><span>Herramientas tecnológicas</span></a></li>
-      <li><a href="#/plataformas"><span class="num" style="--c:var(--verde)">3</span><span>Plataformas digitales</span></a></li>
-      <li><a href="#/curacion"><span class="num" style="--c:var(--tinta2)">4</span><span>Curación de contenidos</span></a></li>
-      <li><a href="#/alfabetizacion"><span class="num" style="--c:var(--tinta)">5</span><span>Alfabetización digital</span></a></li>
+      <li><a href="#/comunicacion" style="--c:var(--azul)"><span class="num">1</span><span>Comunicación efectiva</span><span class="ir-r" aria-hidden="true">›</span></a></li>
+      <li><a href="#/herramientas" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><span class="num">2</span><span>Herramientas tecnológicas</span><span class="ir-r" aria-hidden="true">›</span></a></li>
+      <li><a href="#/plataformas" style="--c:var(--verde)"><span class="num">3</span><span>Plataformas digitales</span><span class="ir-r" aria-hidden="true">›</span></a></li>
+      <li><a href="#/curacion" style="--c:var(--tinta2)"><span class="num">4</span><span>Curación de contenidos</span><span class="ir-r" aria-hidden="true">›</span></a></li>
+      <li><a href="#/alfabetizacion" style="--c:var(--tinta)"><span class="num">5</span><span>Alfabetización digital</span><span class="ir-r" aria-hidden="true">›</span></a></li>
     </ol>
   </div>
   <div class="quien"><span class="ia"><b>IA</b>diseño de la portada con la paleta de nuestra guía de autorregulación</span><span class="eq"><b>Equipo</b>nombres, roles y avatares</span></div>
