@@ -237,15 +237,15 @@ a.chip:active { transform: scale(0.985); }
 .equipo-port small { color: var(--tinta2); font-size: 14px; }
 .portada .profe { color: var(--tinta2); font-size: 14px; margin-top: 14px; }
 .ruta-port { list-style: none; margin: 0; padding: 20px 22px; position: relative; display: grid; gap: 6px; align-content: center; background: rgba(249, 250, 246, 0.72); backdrop-filter: blur(10px) saturate(115%); -webkit-backdrop-filter: blur(10px) saturate(115%); border: 1px solid rgba(195, 204, 191, 0.78); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 6px 20px rgba(22, 35, 59, 0.04); border-radius: var(--r); }
-.ruta-port::before { content: ""; position: absolute; left: 52px; top: 49px; bottom: 49px; width: 2px; border-radius: 2px; background: var(--linea); background: linear-gradient(to bottom, color-mix(in srgb, var(--azul) 35%, var(--linea)), color-mix(in srgb, var(--verde) 35%, var(--linea)), color-mix(in srgb, var(--tinta) 30%, var(--linea))); opacity: .55; z-index: 0; pointer-events: none; }
+.ruta-port::before { content: ""; position: absolute; left: 54px; top: 49px; bottom: 49px; width: 2px; border-radius: 2px; background: var(--linea); background: linear-gradient(to bottom, color-mix(in srgb, var(--azul) 35%, var(--linea)), color-mix(in srgb, var(--verde) 35%, var(--linea)), color-mix(in srgb, var(--tinta) 30%, var(--linea))); opacity: .45; z-index: 0; pointer-events: none; }
 .ruta-port li { position: relative; }
-.ruta-port a { position: relative; display: flex; gap: 14px; align-items: center; padding: 8px 12px 8px 10px; border-radius: 14px; border: 1px solid transparent; color: var(--tinta); font-weight: 700; font-size: 16.5px; line-height: 1.25; text-decoration: none; transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .16s ease; }
-.ruta-port a:hover { background: rgba(255, 255, 255, 0.72); border-color: rgba(195, 204, 191, 0.75); border-color: color-mix(in srgb, var(--c, var(--tinta2)) 30%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 14px rgba(22, 35, 59, 0.05); color: var(--tinta); transform: translateX(2px); }
+.ruta-port a { position: relative; display: flex; gap: 14px; align-items: center; padding: 8px 12px; border-radius: 14px; border: 1px solid transparent; color: var(--tinta); font-weight: 700; font-size: 16.5px; line-height: 1.25; text-decoration: none; transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .16s ease; }
+.ruta-port a:hover, .ruta-port a:focus-visible { background: rgba(255, 255, 255, 0.78); background: color-mix(in srgb, var(--c, var(--tinta2)) 8%, rgba(255, 255, 255, 0.78)); border-color: rgba(195, 204, 191, 0.75); border-color: color-mix(in srgb, var(--c, var(--tinta2)) 30%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 14px rgba(22, 35, 59, 0.05); color: var(--tinta); transform: translateX(2px); }
 .ruta-port a:active { transform: scale(0.985); }
 .ruta-port .num { position: relative; z-index: 1; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; flex: none; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--c, var(--tinta2)) 14%, rgba(255, 255, 255, 0.72)); border: 1px solid rgba(195, 204, 191, 0.72); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 32%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 12px rgba(22, 35, 59, 0.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 12px color-mix(in srgb, var(--c, var(--tinta2)) 10%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ct, var(--c, var(--tinta))); font: 800 17px "Bricolage Grotesque", sans-serif; font-variant-numeric: tabular-nums; transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
-.ruta-port a:hover .num { background: var(--c, var(--tinta)); border-color: transparent; color: var(--n, #fff); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px rgba(22, 35, 59, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px color-mix(in srgb, var(--c, var(--tinta)) 28%, transparent); }
+.ruta-port a:hover .num, .ruta-port a:focus-visible .num { background: var(--c, var(--tinta)); border-color: transparent; color: var(--n, #fff); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px rgba(22, 35, 59, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px color-mix(in srgb, var(--c, var(--tinta)) 28%, transparent); }
 .ruta-port .ir-r { margin-left: auto; color: var(--tinta2); font-weight: 700; opacity: .55; flex: none; transition: transform .18s ease, color .18s ease, opacity .18s ease; }
-.ruta-port a:hover .ir-r { color: var(--ct, var(--c, var(--tinta))); opacity: 1; transform: translateX(3px); }
+.ruta-port a:hover .ir-r, .ruta-port a:focus-visible .ir-r { color: var(--ct, var(--c, var(--tinta))); opacity: 1; transform: translateX(3px); }
 
 /* ---------- Índice ---------- */
 .indice { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
@@ -272,13 +272,15 @@ a.chip:active { transform: scale(0.985); }
 .card-i:hover .ir-acc .flecha { transform: translateX(3px); }
 
 /* ---------- Pantallas específicas ---------- */
-.mapa-dc .fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px; padding: 11px 0; border-top: 1px solid rgba(195, 204, 191, 0.55); align-items: center; }
+.mapa-dc .fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 12px; padding: 11px 0; border-top: 1px solid rgba(195, 204, 191, 0.45); align-items: center; }
 .mapa-dc .fila:first-of-type { border-top: 0; }
+.mapa-dc .dc-area { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--tinta); line-height: 1.25; }
+.mapa-dc .dc-area svg { width: 18px; height: 18px; color: var(--tinta2); flex: none; display: block; }
 .mapa-dc .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.mapa-dc .chip { padding: 4px 12px 4px 5px; gap: 7px; background: rgba(255, 255, 255, 0.68); background: color-mix(in srgb, var(--c, var(--tinta2)) 8%, rgba(255, 255, 255, 0.7)); border: 1px solid rgba(195, 204, 191, 0.75); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 24%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 2px 8px rgba(22, 35, 59, 0.04); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--tinta); transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .14s ease; }
-.mapa-dc .chip:hover { background: rgba(255, 255, 255, 0.9); border-color: color-mix(in srgb, var(--c, var(--tinta2)) 46%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(22, 35, 59, 0.07); color: var(--tinta); filter: none; }
-.mapa-dc .chip i { width: 22px; height: 22px; border-radius: 7px; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--c, var(--tinta2)) 15%, rgba(255, 255, 255, 0.68)); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 32%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); color: var(--ct, var(--c, var(--tinta))); font-style: normal; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; display: grid; place-items: center; transition: background .16s ease, border-color .16s ease, color .16s ease; }
-.mapa-dc .chip:hover i { background: var(--c, var(--tinta)); border-color: transparent; color: var(--n, #fff); }
+.mapa-dc .chip { padding: 5px 11px 5px 6px; gap: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.78); background: color-mix(in srgb, var(--c, var(--tinta2)) 11%, rgba(255, 255, 255, 0.78)); border: 1px solid rgba(195, 204, 191, 0.75); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 26%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 2px 6px rgba(22, 35, 59, 0.04); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--tinta); transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .14s ease; }
+.mapa-dc .chip:hover, .mapa-dc .chip:focus-visible { background: rgba(255, 255, 255, 0.92); border-color: color-mix(in srgb, var(--c, var(--tinta2)) 48%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(22, 35, 59, 0.07); color: var(--tinta); transform: translateY(-1px); filter: none; }
+.mapa-dc .chip i { width: 22px; height: 22px; border-radius: 7px; background: rgba(255, 255, 255, 0.65); background: color-mix(in srgb, var(--c, var(--tinta2)) 18%, rgba(255, 255, 255, 0.5)); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 32%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78); color: var(--ct, var(--c, var(--tinta))); font-style: normal; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; display: grid; place-items: center; transition: background .16s ease, border-color .16s ease, color .16s ease; }
+.mapa-dc .chip:hover i, .mapa-dc .chip:focus-visible i { background: var(--c, var(--tinta)); border-color: transparent; color: var(--n, #fff); }
 .burbuja { background: var(--t-azul); border-radius: 18px 18px 18px 4px; padding: 14px 18px; }
 .burbuja .de { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 700; color: var(--tinta2); margin-bottom: 6px; }
 .partes { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
@@ -342,8 +344,14 @@ a.chip:active { transform: scale(0.985); }
 .rol h3 { margin: 0; }
 .rol .nom { font-size: 14.5px; font-weight: 700; color: var(--tinta2); }
 .rol .porque { font-size: 14.5px; font-style: italic; color: var(--tinta2); margin-top: auto; }
-.ideas .tarjeta { background: rgba(249, 250, 246, 0.74); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-color: rgba(195, 204, 191, 0.78); color: var(--tinta); font: 700 19px/1.3 "Bricolage Grotesque", sans-serif; }
-.ideas .n { width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--c) 14%, rgba(255, 255, 255, 0.72)); border: 1px solid color-mix(in srgb, var(--c) 32%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 4px 10px rgba(22, 35, 59, 0.05); color: var(--ct, var(--c)); display: grid; place-items: center; margin-bottom: 12px; font-size: 17px; font-variant-numeric: tabular-nums; }
+.ideas { align-items: stretch; }
+.ideas .tarjeta { display: flex; flex-direction: column; height: 100%; background: rgba(249, 250, 246, 0.74); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(195, 204, 191, 0.78); border-top: 2px solid color-mix(in srgb, var(--c, var(--tinta2)) 36%, transparent); color: var(--tinta); font: 700 18.5px/1.32 "Bricolage Grotesque", sans-serif; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+.ideas .tarjeta:hover { transform: translateY(-3px); background: radial-gradient(240px 96px at 50% 0%, color-mix(in srgb, var(--c, var(--tinta2)) 11%, transparent), transparent 72%), rgba(255, 255, 255, 0.88); border-color: color-mix(in srgb, var(--c, var(--tinta2)) 42%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 12px 24px rgba(22, 35, 59, 0.08); }
+.ideas .n { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; padding: 6px 12px; border-radius: 11px; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--c, var(--tinta2)) 13%, rgba(255, 255, 255, 0.72)); border: 1px solid rgba(195, 204, 191, 0.72); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 30%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 3px 10px rgba(22, 35, 59, 0.05); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--ct, var(--c, var(--tinta))); margin-bottom: 14px; font-size: 15px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+.ideas .n svg { width: 16px; height: 16px; color: currentColor; flex: none; display: block; }
+.ideas .tarjeta:hover .n { background: var(--c, var(--tinta)); border-color: transparent; color: var(--n, #fff); }
+.ideas .idea-txt { margin: 0 0 14px; }
+.ideas .idea-tag { display: block; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(195, 204, 191, 0.45); font-family: "Figtree", system-ui, sans-serif; font-size: 13px; font-weight: 600; color: var(--tinta2); }
 .cierre { background: radial-gradient(500px 300px at 94% 8%, rgba(220, 233, 248, 0.45), transparent 65%), radial-gradient(460px 260px at 6% 94%, rgba(252, 230, 220, 0.42), transparent 65%), rgba(255, 255, 255, 0.78); backdrop-filter: blur(14px) saturate(115%); -webkit-backdrop-filter: blur(14px) saturate(115%); color: var(--tinta); border: 1px solid rgba(195, 204, 191, 0.78); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84), 0 12px 32px rgba(22, 35, 59, 0.08); border-radius: 24px; padding: clamp(24px, 4vw, 44px); }
 .cierre h1 { color: var(--tinta); font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin-bottom: 20px; }
 .cierre .preg { color: var(--tinta2); font-size: 20px; font-weight: 600; margin: 22px 0 0; }
@@ -398,6 +406,7 @@ a.chip:active { transform: scale(0.985); }
 }
 @media (max-width: 560px) {
   .indice, .g5, .dias, .g4, .pasos4, .ficha { grid-template-columns: 1fr; }
+  .mapa-dc .fila { grid-template-columns: 1fr; gap: 8px; }
   .clasificar .item { grid-template-columns: 1fr; }
   .clasificar .botones { justify-content: flex-start; }
   .pie-nav small { display: none; }
@@ -589,11 +598,11 @@ a.chip:active { transform: scale(0.985); }
     <div class="tarjeta mapa-dc">
       <h3><a href="https://publications.jrc.ec.europa.eu/repository/handle/JRC128415" target="_blank" rel="noopener">DigComp 2.2</a>: cinco áreas, 21 competencias</h3>
       <p class="suave">El marco europeo de competencia digital (Vuorikari et al., 2022) nos sirvió para no inventarnos qué es "ser competente" en lo digital. Así se conecta con la guía:</p>
-      <div class="fila"><b>Información y datos</b><span class="chips"><a class="chip" href="#/curacion" style="--c:var(--tinta2)"><i>4</i>Curación</a><a class="chip" href="#/alfabetizacion" style="--c:var(--tinta)"><i>5</i>Alfabetización</a></span></div>
-      <div class="fila"><b>Comunicación y colaboración</b><span class="chips"><a class="chip" href="#/comunicacion" style="--c:var(--azul)"><i>1</i>Comunicación</a><a class="chip" href="#/plataformas" style="--c:var(--verde)"><i>3</i>Plataformas</a></span></div>
-      <div class="fila"><b>Creación de contenidos</b><span class="chips"><a class="chip" href="#/herramientas" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><i>2</i>Herramientas</a></span></div>
-      <div class="fila"><b>Seguridad</b><span class="chips"><a class="chip" href="#/alfabetizacion" style="--c:var(--tinta)"><i>5</i>Alfabetización</a></span></div>
-      <div class="fila"><b>Resolución de problemas</b><span class="chips"><a class="chip" href="#/practica" style="--c:var(--azul)"><i>6</i>Ponlo en práctica</a></span></div>
+      <div class="fila"><b class="dc-area"><svg aria-hidden="true"><use href="#i-lupa"/></svg><span>Información y datos</span></b><span class="chips"><a class="chip" href="#/curacion" style="--c:var(--tinta2)"><i>4</i>Curación</a><a class="chip" href="#/alfabetizacion" style="--c:var(--tinta)"><i>5</i>Alfabetización</a></span></div>
+      <div class="fila"><b class="dc-area"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>Comunicación y colaboración</span></b><span class="chips"><a class="chip" href="#/comunicacion" style="--c:var(--azul)"><i>1</i>Comunicación</a><a class="chip" href="#/plataformas" style="--c:var(--verde)"><i>3</i>Plataformas</a></span></div>
+      <div class="fila"><b class="dc-area"><svg aria-hidden="true"><use href="#i-caja"/></svg><span>Creación de contenidos</span></b><span class="chips"><a class="chip" href="#/herramientas" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><i>2</i>Herramientas</a></span></div>
+      <div class="fila"><b class="dc-area"><svg aria-hidden="true"><use href="#i-escudo"/></svg><span>Seguridad</span></b><span class="chips"><a class="chip" href="#/alfabetizacion" style="--c:var(--tinta)"><i>5</i>Alfabetización</a></span></div>
+      <div class="fila"><b class="dc-area"><svg aria-hidden="true"><use href="#i-diana"/></svg><span>Resolución de problemas</span></b><span class="chips"><a class="chip" href="#/practica" style="--c:var(--azul)"><i>6</i>Ponlo en práctica</a></span></div>
     </div>
   </div>
   <h2 class="sub">Cómo usar esta guía</h2>
@@ -1022,9 +1031,9 @@ a.chip:active { transform: scale(0.985); }
       <div class="reproductor" role="group" aria-label="Narración del cierre"></div>
     </div>
     <div class="grid g3 ideas">
-      <div class="tarjeta"><span class="n" style="--c:var(--azul)">1</span>Buscar bien ahorra más tiempo que buscar mucho.</div>
-      <div class="tarjeta"><span class="n" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)">2</span>La IA acelera el borrador. El criterio sigue siendo nuestro.</div>
-      <div class="tarjeta"><span class="n" style="--c:var(--verde)">3</span>Ser competente en lo digital también es cuidar los datos de otros.</div>
+      <div class="tarjeta" style="--c:var(--azul)"><span class="n"><svg aria-hidden="true"><use href="#i-lupa"/></svg>1</span><p class="idea-txt">Buscar bien ahorra más tiempo que buscar mucho.</p><span class="idea-tag">Estrategia clave</span></div>
+      <div class="tarjeta" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><span class="n"><svg aria-hidden="true"><use href="#i-robot"/></svg>2</span><p class="idea-txt">La IA acelera el borrador. El criterio sigue siendo nuestro.</p><span class="idea-tag">Uso crítico</span></div>
+      <div class="tarjeta" style="--c:var(--verde)"><span class="n"><svg aria-hidden="true"><use href="#i-escudo"/></svg>3</span><p class="idea-txt">Ser competente en lo digital también es cuidar los datos de otros.</p><span class="idea-tag">Ética y datos</span></div>
     </div>
     <p class="preg">¿Y tú? ¿Qué competencia vas a practicar esta semana?</p>
     <div class="cierre-firma">
