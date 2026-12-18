@@ -72,18 +72,21 @@ body.enfoque .lateral { opacity: 0; pointer-events: none; padding-left: 0; paddi
 .chip.prog-prac.completa { background: var(--t-verde); border-color: rgba(12, 106, 87, 0.35); color: var(--verde); }
 .grupo-nav { margin: 14px 0 6px; padding-left: 6px; font-size: 11.5px; font-weight: 800; color: var(--tinta2); text-transform: uppercase; letter-spacing: .09em; }
 .nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.nav a { display: flex; align-items: center; gap: 10px; padding: 6px 9px; border-radius: 11px; border: 1px solid transparent; text-decoration: none; font-size: 14.5px; line-height: 1.25; transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .14s ease; }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 6px 9px; border-radius: 11px; border: 1px solid transparent; text-decoration: none; font-size: 14.5px; line-height: 1.24; transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .14s ease; }
 .nav a:hover { background: rgba(255, 255, 255, 0.56); border-color: rgba(195, 204, 191, 0.72); color: var(--tinta); }
 .nav a:active { transform: scale(0.985); }
-.nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.86); border-color: var(--linea); border-color: color-mix(in srgb, var(--c, var(--tinta)) 40%, var(--linea)); box-shadow: inset 3px 0 0 var(--c, var(--tinta)), 0 4px 12px rgba(22, 35, 59, 0.06); font-weight: 700; color: var(--tinta); }
-.nav .ico-nav { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: rgba(22, 35, 59, 0.07); color: var(--c, var(--tinta)); flex: none; }
+.nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.86); border-color: var(--linea); border-color: color-mix(in srgb, var(--c, var(--tinta)) 38%, var(--linea)); box-shadow: inset 3px 0 0 var(--c, var(--tinta)), 0 4px 12px rgba(22, 35, 59, 0.06); font-weight: 700; color: var(--tinta); }
+.nav .ico-nav, .nav .num { width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; flex: none; background: rgba(255, 255, 255, 0.54); background: color-mix(in srgb, var(--c, var(--tinta2)) 13%, rgba(255, 255, 255, 0.48)); border: 1px solid rgba(195, 204, 191, 0.72); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 28%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 1px 2px rgba(22, 35, 59, 0.05); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--ct, var(--c, var(--tinta2))); font-variant-numeric: tabular-nums; transition: background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease; }
 .nav .ico-nav svg { width: 15px; height: 15px; display: block; }
-.nav a[aria-current="page"] .ico-nav { background: color-mix(in srgb, var(--c, var(--tinta)) 14%, transparent); }
-.nav .num { width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; font: 800 12.5px "Bricolage Grotesque", sans-serif; background: var(--c, var(--tinta2)); color: var(--n, #fff); flex: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+.nav .num { font: 800 12.5px "Bricolage Grotesque", sans-serif; }
+.nav a:hover .ico-nav, .nav a:hover .num { background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--c, var(--tinta2)) 22%, rgba(255, 255, 255, 0.5)); border-color: color-mix(in srgb, var(--c, var(--tinta2)) 38%, transparent); }
+.nav a[aria-current="page"] .ico-nav, .nav a[aria-current="page"] .num { background: var(--c, var(--tinta)); border-color: transparent; color: var(--n, #fff); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 10px rgba(22, 35, 59, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 10px color-mix(in srgb, var(--c, var(--tinta)) 30%, transparent); }
 .nav li.sub-item { margin-left: 13px; padding-left: 9px; border-left: 1.5px solid var(--linea); }
 .nav li.sub-item a { padding: 5px 8px; font-size: 14px; }
-.nav .num.sub { width: auto; min-width: 30px; height: 22px; padding: 0 7px; border-radius: 7px; font-size: 11px; letter-spacing: .01em; }
-.nav .visto { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; background: var(--t-verde); color: var(--verde); display: grid; place-items: center; flex: none; opacity: 0; transform: scale(.8); transition: opacity .18s ease, transform .18s ease; }
+.nav .num.sub { width: auto; min-width: 30px; height: 22px; padding: 0 7px; border-radius: 7px; font-size: 11px; letter-spacing: .01em; background: rgba(255, 255, 255, 0.35); border: 1px solid rgba(195, 204, 191, 0.72); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 24%, transparent); color: var(--tinta2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+.nav a:hover .num.sub { background: rgba(255, 255, 255, 0.6); background: color-mix(in srgb, var(--c, var(--tinta2)) 16%, rgba(255, 255, 255, 0.45)); color: var(--ct, var(--c, var(--tinta))); }
+.nav a[aria-current="page"] .num.sub { background: var(--c, var(--tinta2)); border-color: transparent; color: var(--n, #fff); box-shadow: 0 4px 10px rgba(22, 35, 59, 0.14); box-shadow: 0 4px 10px color-mix(in srgb, var(--c, var(--tinta2)) 30%, transparent); }
+.nav .visto { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; background: rgba(12, 106, 87, 0.10); border: 1px solid rgba(12, 106, 87, 0.18); color: var(--verde); display: grid; place-items: center; flex: none; opacity: 0; transform: scale(.8); transition: opacity .18s ease, transform .18s ease; }
 .nav .visto svg { width: 13px; height: 13px; display: block; }
 .nav a.leido .visto { opacity: 1; transform: scale(1); }
 .pie-lat { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(195, 204, 191, 0.72); display: grid; gap: 8px; }
@@ -127,8 +130,8 @@ body.enfoque .btn-enfoque { left: 16px; }
 .btn[disabled] { opacity: .35; pointer-events: none; }
 .tarjeta { background: rgba(255, 255, 255, 0.74); backdrop-filter: blur(12px) saturate(115%); -webkit-backdrop-filter: blur(12px) saturate(115%); border: 1px solid rgba(195, 204, 191, 0.75); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 8px 24px rgba(22, 35, 59, 0.06); border-radius: var(--r); padding: 20px 22px; }
 .cab { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 22px; }
-.cab .ico { width: 54px; height: 54px; border-radius: 16px; background: var(--c); color: var(--n, #fff); display: grid; place-items: center; flex: none; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.28), 0 8px 18px rgba(22, 35, 59, 0.12); }
-.cab .ico svg { width: 27px; height: 27px; display: block; }
+.cab .ico { width: 52px; height: 52px; border-radius: 15px; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--c, var(--tinta2)) 14%, rgba(255, 255, 255, 0.6)); border: 1px solid rgba(195, 204, 191, 0.72); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 30%, transparent); color: var(--ct, var(--c, var(--tinta))); display: grid; place-items: center; flex: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 6px 16px rgba(22, 35, 59, 0.06); }
+.cab .ico svg { width: 26px; height: 26px; display: block; }
 .etiqueta { font-size: 14px; font-weight: 700; color: var(--tinta2); margin: 2px 0 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .cab h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
 .pregunta { margin: 10px 0 0; color: var(--tinta2); font-size: 17px; }
@@ -239,25 +242,28 @@ a.chip:active { transform: scale(0.985); }
 .ruta-port .num { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--c); color: var(--n, #fff); font: 800 20px "Bricolage Grotesque", sans-serif; flex: none; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25), 0 6px 14px rgba(22, 35, 59, 0.10); }
 
 /* ---------- Índice ---------- */
-.indice { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-.card-i { position: relative; display: flex; flex-direction: column; background: rgba(255, 255, 255, 0.74); backdrop-filter: blur(12px) saturate(115%); -webkit-backdrop-filter: blur(12px) saturate(115%); border: 1px solid rgba(195, 204, 191, 0.75); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 8px 24px rgba(22, 35, 59, 0.06); border-radius: var(--r); padding: 18px; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease; }
-.card-i:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.9); box-shadow: 0 14px 28px rgba(22, 35, 59, 0.10); border-color: var(--c); color: var(--tinta); }
+.indice { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; align-items: stretch; }
+.card-i { position: relative; display: flex; flex-direction: column; height: 100%; background: rgba(255, 255, 255, 0.74); backdrop-filter: blur(12px) saturate(115%); -webkit-backdrop-filter: blur(12px) saturate(115%); border: 1px solid rgba(195, 204, 191, 0.75); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 8px 24px rgba(22, 35, 59, 0.06); border-radius: var(--r); padding: 18px; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease; }
+.card-i:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.9); background: radial-gradient(240px 110px at 50% 0%, color-mix(in srgb, var(--c, var(--tinta2)) 11%, transparent), transparent 72%), rgba(255, 255, 255, 0.9); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 14px 28px rgba(22, 35, 59, 0.10); border-color: var(--c); border-color: color-mix(in srgb, var(--c, var(--tinta2)) 45%, transparent); color: var(--tinta); }
 .card-i:active { transform: scale(0.985); }
-.card-i .arriba { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.card-i .n { width: 42px; height: 42px; border-radius: 13px; background: var(--c); color: var(--n, #fff); display: grid; place-items: center; font: 800 18px "Bricolage Grotesque", sans-serif; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25), 0 6px 14px rgba(22, 35, 59, 0.10); }
-.card-i svg { width: 28px; height: 28px; color: var(--c); display: block; }
-.card-i h3 { font-size: 18px; }
-.card-i p { color: var(--tinta2); font-size: 15px; margin: 4px 0 12px; }
-.card-i .ir { margin-top: auto; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
-.card-i .t-card { color: var(--tinta2); font-weight: 600; }
-.extras .card-i .ir-ext { display: block; margin-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--tinta2); font-variant-numeric: tabular-nums; }
-.card-i .ok { position: absolute; top: 10px; right: 10px; font-size: 12px; font-weight: 700; color: var(--verde); opacity: 0; }
+.card-i .arriba { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+.card-i .ico-card, .extras .card-i .circ { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; flex: none; background: rgba(255, 255, 255, 0.65); background: color-mix(in srgb, var(--c, var(--tinta2)) 14%, rgba(255, 255, 255, 0.56)); border: 1px solid rgba(195, 204, 191, 0.7); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 28%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 3px 10px rgba(22, 35, 59, 0.05); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--ct, var(--c, var(--tinta))); transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.extras .card-i .circ { width: 46px; height: 46px; }
+.card-i .ico-card svg, .extras .card-i .circ svg { width: 23px; height: 23px; color: currentColor; display: block; }
+.card-i:hover .ico-card, .extras .card-i:hover .circ { background: var(--c, var(--tinta)); border-color: transparent; color: var(--n, #fff); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px rgba(22, 35, 59, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px color-mix(in srgb, var(--c, var(--tinta)) 28%, transparent); }
+.card-i .ok { display: inline-flex; align-items: center; gap: 4px; background: rgba(12, 106, 87, 0.11); border: 1px solid rgba(12, 106, 87, 0.22); border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--verde); white-space: nowrap; flex: none; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
 .card-i.leido .ok { opacity: 1; }
-.extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
-.extras .card-i { flex-direction: row; gap: 14px; align-items: center; }
-.extras .card-i .circ { background: var(--c); color: var(--n, #fff); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25); }
-.extras .card-i .circ svg { color: var(--n, #fff); width: 24px; height: 24px; }
-.extras .card-i p { margin: 2px 0 0; }
+.card-i .num-et { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; line-height: 1; color: var(--ct, var(--c, var(--tinta2))); font-variant-numeric: tabular-nums; margin-bottom: 5px; }
+.card-i h3 { font-size: 17.5px; line-height: 1.2; }
+.card-i p { color: var(--tinta2); font-size: 14.5px; line-height: 1.45; margin: 6px 0 14px; }
+.card-i .pie-card { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(195, 204, 191, 0.45); font-variant-numeric: tabular-nums; }
+.card-i .t-card { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--tinta2); }
+.card-i .t-card svg { width: 14px; height: 14px; color: var(--tinta2); flex: none; display: block; }
+.card-i .ir-acc { display: inline-flex; align-items: center; gap: 3px; font-size: 14px; font-weight: 700; color: var(--tinta); transition: color .18s ease; }
+.card-i .ir-acc .flecha { display: inline-block; transition: transform .18s ease; }
+.card-i:hover .ir-acc { color: var(--ct, var(--c, var(--tinta))); }
+.card-i:hover .ir-acc .flecha { transform: translateX(3px); }
 
 /* ---------- Pantallas específicas ---------- */
 .mapa-dc .fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--t-gris); align-items: center; }
@@ -392,6 +398,8 @@ a.chip:active { transform: scale(0.985); }
   .pie-nav { background: var(--papel); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .tarjeta, .actividad, .card-i, .dia, .ficha div, .prompts li, .semaforo .luz, .portada, .cierre, .btn-enfoque { background: var(--blanco); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .reproductor, .ruta-port, .ideas .tarjeta { background: var(--hoja); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav .ico-nav, .nav .num, .nav .num.sub, .card-i .ico-card, .extras .card-i .circ, .cab .ico { background: var(--hoja); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav a[aria-current="page"] .ico-nav, .nav a[aria-current="page"] .num, .nav a[aria-current="page"] .num.sub { background: var(--c, var(--tinta)); }
   .tabla, .tabla-wrap { background: var(--blanco); }
   .toast { background: var(--tinta); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
@@ -404,7 +412,7 @@ a.chip:active { transform: scale(0.985); }
   .lateral, .pie-nav, .barra-movil, .velo, .saltar, .prog-movil, .btn-enfoque, .toast, .pie-lat { display: none !important; }
   .app, body.enfoque .app { display: block; }
   .contenido { padding: 0; max-width: none; }
-  .tarjeta, .actividad, .portada, .cierre, .ruta-port, .ideas .tarjeta, .card-i, .dia, .ficha div, .prompts li, .tabla-wrap { background: #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
+  .tarjeta, .actividad, .portada, .cierre, .ruta-port, .ideas .tarjeta, .card-i, .dia, .ficha div, .prompts li, .tabla-wrap, .cab .ico, .card-i .ico-card, .extras .card-i .circ { background: #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
   .pantalla[hidden] { display: block !important; }
   .pantalla { break-after: page; animation: none !important; }
   .pantalla:last-of-type { break-after: auto; }
@@ -466,7 +474,7 @@ a.chip:active { transform: scale(0.985); }
       <p class="grupo-nav">Las cinco competencias</p>
       <ul class="nav">
         <li><a href="#/comunicacion" data-ir="comunicacion" style="--c:var(--azul)"><span class="num">1</span>Comunicación efectiva<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
-        <li><a href="#/herramientas" data-ir="herramientas" style="--c:var(--naranja);--n:var(--tinta)"><span class="num">2</span>Herramientas tecnológicas<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
+        <li><a href="#/herramientas" data-ir="herramientas" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><span class="num">2</span>Herramientas tecnológicas<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
         <li><a href="#/plataformas" data-ir="plataformas" style="--c:var(--verde)"><span class="num">3</span>Plataformas digitales<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
         <li><a href="#/curacion" data-ir="curacion" style="--c:var(--tinta2)"><span class="num">4</span>Curación de contenidos<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
         <li class="sub-item"><a href="#/busqueda" data-ir="busqueda" style="--c:var(--tinta2)"><span class="num sub">4.1</span>Búsqueda efectiva<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
@@ -476,7 +484,7 @@ a.chip:active { transform: scale(0.985); }
       <p class="grupo-nav">Aplicación</p>
       <ul class="nav">
         <li><a href="#/practica" data-ir="practica" style="--c:var(--azul)"><span class="num">6</span>Ponlo en práctica<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
-        <li><a href="#/ia" data-ir="ia" style="--c:var(--naranja);--n:var(--tinta)"><span class="num">7</span>Uso de IA<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
+        <li><a href="#/ia" data-ir="ia" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><span class="num">7</span>Uso de IA<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
         <li><a href="#/equipo" data-ir="equipo" style="--c:var(--verde)"><span class="num">8</span>El equipo<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
         <li class="sub-item"><a href="#/tiempo" data-ir="tiempo" style="--c:var(--verde)"><span class="num sub">8.1</span>Gestión del tiempo<span class="visto" aria-hidden="true"><svg><use href="#i-visto"/></svg></span></a></li>
       </ul>
@@ -541,16 +549,16 @@ a.chip:active { transform: scale(0.985); }
 <section class="pantalla" id="indice" data-titulo="Índice" hidden>
   <header class="cab"><span class="ico" style="--c:var(--tinta2)"><svg><use href="#i-indice"/></svg></span><div><p class="etiqueta"><span>Índice</span><span class="chip t-pant" data-t-pant="indice" title="Tiempo estimado de esta pantalla"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span>~10 s</span></span></p><h1>Elige por dónde empezar</h1><p class="pregunta">Toca una tarjeta para ir a su sección. Las que ya viste quedan marcadas.</p></div></header>
   <div class="indice">
-    <a class="card-i" href="#/comunicacion" data-ir="comunicacion" style="--c:var(--azul)"><span class="ok">✓ Vista</span><span class="arriba"><span class="n">1</span><svg><use href="#i-chat"/></svg></span><h3>Comunicación efectiva</h3><p>Un canal para cada mensaje y mensajes que se entienden.</p><span class="ir"><span class="t-card" data-t-card="comunicacion">~27 s</span> · Ir ›</span></a>
-    <a class="card-i" href="#/herramientas" data-ir="herramientas" style="--c:var(--naranja);--n:var(--tinta)"><span class="ok">✓ Vista</span><span class="arriba"><span class="n">2</span><svg><use href="#i-caja"/></svg></span><h3>Herramientas tecnológicas</h3><p>Qué usamos para cada necesidad y por qué la elegimos.</p><span class="ir"><span class="t-card" data-t-card="herramientas">~29 s</span> · Ir ›</span></a>
-    <a class="card-i" href="#/plataformas" data-ir="plataformas" style="--c:var(--verde)"><span class="ok">✓ Vista</span><span class="arriba"><span class="n">3</span><svg><use href="#i-capas"/></svg></span><h3>Plataformas digitales</h3><p>Dónde pasa el aprendizaje: ventajas y riesgos.</p><span class="ir"><span class="t-card" data-t-card="plataformas">~27 s</span> · Ir ›</span></a>
-    <a class="card-i" href="#/curacion" data-ir="curacion" style="--c:var(--tinta2)"><span class="ok">✓ Vista</span><span class="arriba"><span class="n">4</span><svg><use href="#i-lupa"/></svg></span><h3>Curación de contenidos</h3><p>Buscar con operadores, filtrar y validar fuentes.</p><span class="ir"><span class="t-card" data-t-card="curacion">~24 s</span> · Ir ›</span></a>
-    <a class="card-i" href="#/alfabetizacion" data-ir="alfabetizacion" style="--c:var(--tinta)"><span class="ok">✓ Vista</span><span class="arriba"><span class="n">5</span><svg><use href="#i-libro"/></svg></span><h3>Alfabetización digital</h3><p>Criterio frente a sesgos, brecha digital y datos.</p><span class="ir"><span class="t-card" data-t-card="alfabetizacion">~28 s</span> · Ir ›</span></a>
+    <a class="card-i" href="#/comunicacion" data-ir="comunicacion" style="--c:var(--azul)"><span class="arriba"><span class="ico-card"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span class="ok">✓ Vista</span></span><span class="num-et">01</span><h3>Comunicación efectiva</h3><p>Un canal para cada mensaje y mensajes que se entienden.</p><span class="pie-card"><span class="t-card"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span data-t-card="comunicacion">~27 s</span></span><span class="ir-acc">Ir <span class="flecha" aria-hidden="true">›</span></span></span></a>
+    <a class="card-i" href="#/herramientas" data-ir="herramientas" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><span class="arriba"><span class="ico-card"><svg aria-hidden="true"><use href="#i-caja"/></svg></span><span class="ok">✓ Vista</span></span><span class="num-et">02</span><h3>Herramientas tecnológicas</h3><p>Qué usamos para cada necesidad y por qué la elegimos.</p><span class="pie-card"><span class="t-card"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span data-t-card="herramientas">~29 s</span></span><span class="ir-acc">Ir <span class="flecha" aria-hidden="true">›</span></span></span></a>
+    <a class="card-i" href="#/plataformas" data-ir="plataformas" style="--c:var(--verde)"><span class="arriba"><span class="ico-card"><svg aria-hidden="true"><use href="#i-capas"/></svg></span><span class="ok">✓ Vista</span></span><span class="num-et">03</span><h3>Plataformas digitales</h3><p>Dónde pasa el aprendizaje: ventajas y riesgos.</p><span class="pie-card"><span class="t-card"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span data-t-card="plataformas">~27 s</span></span><span class="ir-acc">Ir <span class="flecha" aria-hidden="true">›</span></span></span></a>
+    <a class="card-i" href="#/curacion" data-ir="curacion" style="--c:var(--tinta2)"><span class="arriba"><span class="ico-card"><svg aria-hidden="true"><use href="#i-lupa"/></svg></span><span class="ok">✓ Vista</span></span><span class="num-et">04</span><h3>Curación de contenidos</h3><p>Buscar con operadores, filtrar y validar fuentes.</p><span class="pie-card"><span class="t-card"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span data-t-card="curacion">~24 s</span></span><span class="ir-acc">Ir <span class="flecha" aria-hidden="true">›</span></span></span></a>
+    <a class="card-i" href="#/alfabetizacion" data-ir="alfabetizacion" style="--c:var(--tinta)"><span class="arriba"><span class="ico-card"><svg aria-hidden="true"><use href="#i-libro"/></svg></span><span class="ok">✓ Vista</span></span><span class="num-et">05</span><h3>Alfabetización digital</h3><p>Criterio frente a sesgos, brecha digital y datos.</p><span class="pie-card"><span class="t-card"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span data-t-card="alfabetizacion">~28 s</span></span><span class="ir-acc">Ir <span class="flecha" aria-hidden="true">›</span></span></span></a>
   </div>
   <div class="extras">
-    <a class="card-i" href="#/practica" data-ir="practica" style="--c:var(--azul)"><span class="ok">✓ Vista</span><span class="circ"><svg><use href="#i-diana"/></svg></span><span><h3>6 · Ponlo en práctica</h3><p>Un reto real en cinco días.</p><span class="ir-ext"><span data-t-card="practica">~27 s</span> · Ir ›</span></span></a>
-    <a class="card-i" href="#/ia" data-ir="ia" style="--c:var(--naranja);--n:var(--tinta)"><span class="ok">✓ Vista</span><span class="circ"><svg><use href="#i-robot"/></svg></span><span><h3>7 · Uso de IA</h3><p>Qué hizo la IA y qué revisamos.</p><span class="ir-ext"><span data-t-card="ia">~22 s</span> · Ir ›</span></span></a>
-    <a class="card-i" href="#/equipo" data-ir="equipo" style="--c:var(--verde)"><span class="ok">✓ Vista</span><span class="circ"><svg><use href="#i-gente"/></svg></span><span><h3>8 · El equipo y el tiempo</h3><p>Roles, canales y protocolo de tiempo.</p><span class="ir-ext"><span data-t-card="equipo">~26 s</span> · Ir ›</span></span></a>
+    <a class="card-i" href="#/practica" data-ir="practica" style="--c:var(--azul)"><span class="arriba"><span class="circ"><svg aria-hidden="true"><use href="#i-diana"/></svg></span><span class="ok">✓ Vista</span></span><span class="num-et">06</span><h3>Ponlo en práctica</h3><p>Un reto real en cinco días.</p><span class="pie-card"><span class="t-card"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span data-t-card="practica">~27 s</span></span><span class="ir-acc">Ir <span class="flecha" aria-hidden="true">›</span></span></span></a>
+    <a class="card-i" href="#/ia" data-ir="ia" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><span class="arriba"><span class="circ"><svg aria-hidden="true"><use href="#i-robot"/></svg></span><span class="ok">✓ Vista</span></span><span class="num-et">07</span><h3>Uso de IA</h3><p>Qué hizo la IA y qué revisamos.</p><span class="pie-card"><span class="t-card"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span data-t-card="ia">~22 s</span></span><span class="ir-acc">Ir <span class="flecha" aria-hidden="true">›</span></span></span></a>
+    <a class="card-i" href="#/equipo" data-ir="equipo" style="--c:var(--verde)"><span class="arriba"><span class="circ"><svg aria-hidden="true"><use href="#i-gente"/></svg></span><span class="ok">✓ Vista</span></span><span class="num-et">08</span><h3>El equipo y el tiempo</h3><p>Roles, canales y protocolo de tiempo.</p><span class="pie-card"><span class="t-card"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span data-t-card="equipo">~26 s</span></span><span class="ir-acc">Ir <span class="flecha" aria-hidden="true">›</span></span></span></a>
   </div>
   <p style="margin-top:22px"><a class="btn" href="#/porque">¿Por qué esta guía? ›</a> <a class="btn" href="#/referencias">Referencias</a></p>
   <div class="quien"><span class="ia"><b>IA</b>borrador del índice y de la estructura</span><span class="eq"><b>Equipo</b>validó los temas contra el enunciado y la rúbrica</span></div>
@@ -629,7 +637,7 @@ a.chip:active { transform: scale(0.985); }
 
 <!-- ===================== 2 HERRAMIENTAS ===================== -->
 <section class="pantalla" id="herramientas" data-titulo="Herramientas tecnológicas" hidden>
-  <header class="cab"><span class="ico" style="--c:var(--naranja);--n:var(--tinta)"><svg><use href="#i-caja"/></svg></span><div><p class="etiqueta"><span>02 · Herramientas tecnológicas</span><span class="chip t-pant" data-t-pant="herramientas" title="Tiempo estimado de esta pantalla"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span>~29 s</span></span></p><h1>Una herramienta para cada necesidad</h1><p class="pregunta"><b>Pregunta guía:</b> ¿qué usamos para aprender por nuestra cuenta y por qué esa y no otra?</p></div></header>
+  <header class="cab"><span class="ico" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><svg><use href="#i-caja"/></svg></span><div><p class="etiqueta"><span>02 · Herramientas tecnológicas</span><span class="chip t-pant" data-t-pant="herramientas" title="Tiempo estimado de esta pantalla"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span>~29 s</span></span></p><h1>Una herramienta para cada necesidad</h1><p class="pregunta"><b>Pregunta guía:</b> ¿qué usamos para aprender por nuestra cuenta y por qué esa y no otra?</p></div></header>
   <div class="narracion" data-audio="herramientas" style="--c:var(--naranja);--n:var(--tinta)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
   </div>
@@ -882,7 +890,7 @@ a.chip:active { transform: scale(0.985); }
 
 <!-- ===================== 7 USO DE IA ===================== -->
 <section class="pantalla" id="ia" data-titulo="Uso de IA" hidden>
-  <header class="cab"><span class="ico" style="--c:var(--naranja);--n:var(--tinta)"><svg><use href="#i-robot"/></svg></span><div><p class="etiqueta"><span>07 · Uso de IA</span><span class="chip t-pant" data-t-pant="ia" title="Tiempo estimado de esta pantalla"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span>~22 s</span></span></p><h1>Qué hizo la IA y qué hicimos nosotros</h1><p class="pregunta"><b>Pregunta guía:</b> ¿cómo usamos la IA sin dejar de pensar nosotros?</p></div></header>
+  <header class="cab"><span class="ico" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><svg><use href="#i-robot"/></svg></span><div><p class="etiqueta"><span>07 · Uso de IA</span><span class="chip t-pant" data-t-pant="ia" title="Tiempo estimado de esta pantalla"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span>~22 s</span></span></p><h1>Qué hizo la IA y qué hicimos nosotros</h1><p class="pregunta"><b>Pregunta guía:</b> ¿cómo usamos la IA sin dejar de pensar nosotros?</p></div></header>
   <div class="narracion" data-audio="ia" style="--c:var(--naranja);--n:var(--tinta)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
   </div>
