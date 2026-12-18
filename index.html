@@ -14,7 +14,7 @@
   --papel: #EEF1EA; --hoja: #F9FAF6; --blanco: #FFFFFF; --lateral: #E2E8DC; --linea: #C3CCBF;
   --tinta: #16233B; --tinta2: #4C5870; --verde: #0C6A57; --azul: #2A78D6; --naranja: #EB6834;
   --naranja-t: #B4471B; --amarillo: #D99A00; --rojo: #B3261E;
-  --t-azul: #DCE9F8; --t-naranja: #FCE6DC; --t-verde: #DDEEE8; --t-gris: #E3E8DF; --t-tinta: #DDE1E8; --llenar: #FFF1C2;
+  --t-azul: #DCE9F8; --t-naranja: #FCE6DC; --t-verde: #DDEEE8; --t-gris: #E3E8DF; --t-tinta: #DDE1E8;
   --r: 16px; --sombra: 0 10px 28px rgba(22,35,59,.10);
 }
 * { box-sizing: border-box; }
@@ -97,38 +97,24 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
 .tabla-wrap { overflow-x: auto; border: 1px solid var(--linea); border-radius: var(--r); }
 .chip.estado { background: var(--t-verde); color: var(--verde); font-size: 13px; padding: 3px 10px; white-space: nowrap; }
 
-/* Narración: reproductor de audio y guion */
+/* Narración: reproductor de audio */
 .narracion { margin: 0 0 22px; }
+.narracion[hidden] { display: none; }
 .reproductor { display: flex; align-items: center; gap: 12px; background: var(--hoja); border: 1px solid var(--linea); border-radius: var(--r); padding: 10px 14px; }
 .reproductor .play { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--c, var(--tinta)); color: var(--n, #fff); display: grid; place-items: center; cursor: pointer; flex: none; transition: transform .15s ease; }
 .reproductor .play:hover { transform: scale(1.06); }
 .reproductor .play svg { width: 18px; height: 18px; }
-.reproductor .play[disabled] { opacity: .35; cursor: default; transform: none; }
 .reproductor .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .reproductor .rotulo { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--tinta2); }
 .reproductor .tiempo { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .reproductor input[type=range] { width: 100%; margin: 4px 0 0; accent-color: var(--c, var(--verde)); cursor: pointer; }
-.reproductor input[type=range]:disabled { cursor: default; opacity: .45; }
 .reproductor .vel { font: inherit; font-size: 13px; font-weight: 700; padding: 5px 8px; border-radius: 10px; border: 1px solid var(--linea); background: var(--blanco); color: var(--tinta); cursor: pointer; flex: none; }
-.reproductor .vel:disabled { opacity: .45; cursor: default; }
-.reproductor .pendiente { font-size: 12px; font-weight: 700; color: var(--naranja-t); background: var(--t-naranja); border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
-.reproductor .pendiente[hidden] { display: none; }
-.sin-audio .reproductor .tiempo { display: none; }
-.guion { margin-top: 8px; background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--r); padding: 0 14px; }
-.guion summary { cursor: pointer; padding: 9px 0; font-size: 14px; font-weight: 700; color: var(--tinta2); }
-.guion summary:hover { color: var(--tinta); }
-.guion[open] summary { border-bottom: 1px dashed var(--linea); margin-bottom: 10px; }
-.guion p { font-size: 15.5px; margin: 0 0 12px; }
 .narracion.oscura { --c: var(--naranja); --n: var(--tinta); margin: 22px 0 0; }
-.narracion.oscura .reproductor, .narracion.oscura .guion { background: rgba(255,255,255,.06); border-color: #3A4766; }
-.narracion.oscura .rotulo, .narracion.oscura .guion summary { color: #B9C0DA; }
-.narracion.oscura .guion summary:hover { color: #fff; }
-.narracion.oscura .guion[open] summary { border-bottom-color: #3A4766; }
-.narracion.oscura .guion p { color: #D6DEEA; }
+.narracion.oscura .reproductor { background: rgba(255,255,255,.06); border-color: #3A4766; }
+.narracion.oscura .rotulo { color: #B9C0DA; }
 .narracion.oscura .vel { background: var(--tinta); color: #fff; border-color: #3A4766; }
-.narracion.oscura .pendiente { color: #FFB08A; background: rgba(235,104,52,.16); }
 @media (max-width: 560px) { .reproductor { gap: 10px; padding: 10px 12px; } .reproductor .tit-a { display: none; } .reproductor .rotulo { justify-content: flex-end; } }
-@media print { .reproductor { display: none; } }
+@media print { .narracion { display: none; } }
 
 /* Etiquetas de autoría */
 .quien { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; padding-top: 16px; border-top: 1px dashed var(--linea); }
@@ -392,10 +378,9 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
       <p class="bajada">Cinco competencias para estudiar por tu cuenta en la virtualidad, aplicadas a un reto real del proyecto integrador.</p>
       <div class="narracion oscura" data-audio="portada">
         <div class="reproductor" role="group" aria-label="Narración de la portada"></div>
-        <details class="guion"><summary>Guion de la narración · transcripción</summary><p>Hola, somos el Equipo 1, grupo C, del curso de Técnicas de Aprendizaje Autónomo de la Universidad del Cauca. Esta es nuestra guía interactiva de competencias digitales para el aprendizaje autónomo. Son cinco competencias que aplicamos a un reto real de nuestro proyecto integrador. El recorrido toma aproximadamente cinco minutos. ¿Empezamos?</p></details>
       </div>
       <div class="equipo-port">
-        <div><img class="avatar" style="--c:var(--naranja)" data-av="yulisa" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Avatar de Yulisa"><span><b>Yulisa Muñoz Campo</b><small>Narradora y editora de audio</small></span></div>
+        <div><img class="avatar" style="--c:var(--naranja)" data-av="yulisa" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Avatar de Yulisa"><span><b>Yulisa Muñoz Campo</b><small>Creadora del guion, narradora y editora de audio</small></span></div>
         <div><img class="avatar" style="--c:var(--azul)" data-av="jhon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Avatar de Jhon"><span><b>Jhon Freeider Ordoñez Troyano</b><small>Curador de contenidos</small></span></div>
         <div><img class="avatar" style="--c:var(--verde)" data-av="sebas" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Avatar de Sebastian"><span><b>Jhoan Sebastian Ordoñez Campo</b><small>Diseñador de interfaz y desarrollo web</small></span></div>
       </div>
@@ -437,7 +422,6 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   <header class="cab"><span class="ico" style="--c:var(--tinta2)"><svg><use href="#i-foco"/></svg></span><div><p class="etiqueta">Antes de empezar</p><h1>¿Por qué una guía de competencias digitales?</h1></div></header>
   <div class="narracion" data-audio="porque" style="--c:var(--tinta2)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>Somos estudiantes de modalidad virtual. Necesitamos organizar nuestro tiempo, autorregularnos y buscar información por nuestra cuenta. Holec define la autonomía como hacerse cargo del propio aprendizaje, y en la virtualidad buena parte de esa autonomía es digital. Para no inventarnos qué significa ser competente en lo digital, nos apoyamos en el marco europeo DigComp 2.2. Para empezar, es importante recordarte que en esta guía puedes moverte con el índice, con los botones de abajo o con las flechas del teclado. Y al final de cada pantalla verás qué hizo la inteligencia artificial y qué hicimos nosotros.</p></details>
   </div>
   <div class="grid g2">
     <div class="tarjeta">
@@ -469,7 +453,6 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   <header class="cab"><span class="ico" style="--c:var(--azul)"><svg><use href="#i-chat"/></svg></span><div><p class="etiqueta">01 · Comunicación efectiva</p><h1>Un canal para cada tipo de mensaje</h1><p class="pregunta"><b>Pregunta guía:</b> ¿por qué canal va cada mensaje para que el equipo no se pierda?</p></div></header>
   <div class="narracion" data-audio="comunicacion" style="--c:var(--azul)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>La primera competencia es la comunicación efectiva. Según Daft y Lengel, un tema ambiguo necesita un canal rico, y un dato simple va bien con un canal ligero. Por eso usamos tres canales: WhatsApp para avisos rápidos, la reunión del domingo para decisiones y desacuerdos, y Miro y Drive para dejar todo registrado. Un buen mensaje tiene contexto, pedido, responsable y fecha. Ahora pongamos esto en práctica: ¿qué canal utilizarías tú para cada mensaje?</p></details>
   </div>
   <div class="grid g2">
     <div>
@@ -510,7 +493,6 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   <header class="cab"><span class="ico" style="--c:var(--naranja);--n:var(--tinta)"><svg><use href="#i-caja"/></svg></span><div><p class="etiqueta">02 · Herramientas tecnológicas</p><h1>Una herramienta para cada necesidad</h1><p class="pregunta"><b>Pregunta guía:</b> ¿qué usamos para aprender por nuestra cuenta y por qué esa y no otra?</p></div></header>
   <div class="narracion" data-audio="herramientas" style="--c:var(--naranja);--n:var(--tinta)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>La segunda competencia es el uso de herramientas tecnológicas. Elegimos herramientas según la necesidad: Google Calendar para planificar, plataformas académicas para investigar, Zotero para las referencias, Google Colab para analizar los datos, y Miro y Drive para trabajar en equipo. Cabe mencionar que nuestra guía fue desarrollada en HTML, CSS y JavaScript, y publicada en GitHub, utilizando Canva como apoyo visual. Además, reconocemos que cada herramienta tiene sus propias limitaciones.</p></details>
   </div>
   <div class="grid g3 herr">
     <div class="tarjeta"><span class="nec">Organizar el tiempo</span><a class="tool" href="https://calendar.google.com" target="_blank" rel="noopener">Google Calendar</a><p>Guarda los bloques de estudio, avisa en el celular y lo compartimos los tres.</p><p class="lim">Su límite: si alguien no anota un cambio de turno, el calendario queda mal. Se corrige el mismo día.</p></div>
@@ -528,7 +510,6 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   <header class="cab"><span class="ico" style="--c:var(--verde)"><svg><use href="#i-capas"/></svg></span><div><p class="etiqueta">03 · Plataformas digitales</p><h1>Dónde pasa el aprendizaje</h1><p class="pregunta"><b>Pregunta guía:</b> ¿en qué entornos aprendemos y qué nos cuesta usarlos?</p></div></header>
   <div class="narracion" data-audio="plataformas" style="--c:var(--verde)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>La tercera competencia son las plataformas digitales. Una herramienta hace una tarea concreta; una plataforma es un entorno donde se juntan personas, contenidos y servicios. En nuestro caso, aprendemos en el aula virtual del curso, en repositorios como SciELO y Redalyc, en Google Drive y en comunidades como YouTube y GitHub, donde todo hay que verificarlo. Estas plataformas nos permiten acceder a contenidos en cualquier momento y colaborar en archivos compartidos. Sin embargo, debemos tener cuidado con nuestros datos personales.</p></details>
   </div>
   <div class="grid g2">
     <div class="tarjeta" style="background:var(--t-verde);border-color:var(--t-verde)"><b>Herramienta:</b> hace una tarea concreta. Zotero, por ejemplo, guarda citas.</div>
@@ -559,7 +540,6 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   <header class="cab"><span class="ico" style="--c:var(--tinta2)"><svg><use href="#i-lupa"/></svg></span><div><p class="etiqueta">04 · Curación de contenidos</p><h1>Buscar, filtrar, dar sentido y compartir</h1><p class="pregunta"><b>Pregunta guía:</b> ¿cómo pasamos de cien resultados a cinco fuentes que sirven?</p></div></header>
   <div class="narracion" data-audio="curacion" style="--c:var(--tinta2)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>La cuarta competencia es la curación de contenidos. Aplicamos el método de las cuatro S de Guallar y Leiva-Aguilera: buscar, seleccionar, organizar la información y compartirla. Para elegir fuentes confiables, revisamos quién es el autor, dónde se publicó, si tiene DOI o un enlace estable, su actualidad y su relación con el tema. Todas las fuentes están registradas en la bitácora de nuestra guía, y Jhon, encargado de la curación de contenidos, verificó cada enlace.</p></details>
   </div>
   <p>Seguimos el método de las 4S de Guallar y Leiva-Aguilera (2013):</p>
   <div class="pasos4">
@@ -595,7 +575,6 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   <header class="cab"><span class="ico" style="--c:var(--tinta2)"><svg><use href="#i-filtro"/></svg></span><div><p class="etiqueta">04.1 · Curación de contenidos</p><h1>Así armamos una búsqueda</h1><p class="pregunta"><b>Pregunta guía:</b> ¿qué estudios usan datos académicos para predecir el rendimiento de universitarios?</p></div></header>
   <div class="narracion" data-audio="busqueda" style="--c:var(--tinta2)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>Para buscar información de manera efectiva usamos comillas para frases exactas, AND para combinar temas, OR para incluir sinónimos y el asterisco para encontrar variantes. Cada buscador tiene sus propias reglas.</p></details>
   </div>
   <div class="grid g2">
     <div>
@@ -671,7 +650,6 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   <header class="cab"><span class="ico" style="--c:var(--tinta2)"><svg><use href="#i-ojo"/></svg></span><div><p class="etiqueta">04.2 · Curación de contenidos</p><h1>Antes de usar una fuente, sal de ella</h1><p class="pregunta"><b>Pregunta guía:</b> ¿cómo sabemos si una fuente es confiable sin leerla completa primero?</p></div></header>
   <div class="narracion" data-audio="validar" style="--c:var(--tinta2)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>Antes de confiar en una fuente debemos verificarla. Wineburg y McGrew proponían la lectura lateral, que consiste en consultar otros sitios para conocer quién publica la información, qué dicen otras fuentes y si sus afirmaciones son comprobables. Practícalo con el artículo de Ayala Franca y sus colegas. Completa las verificaciones hasta llegar a una conclusión.</p></details>
   </div>
   <div class="grid g2">
     <div>
@@ -696,7 +674,6 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   <header class="cab"><span class="ico" style="--c:var(--tinta)"><svg><use href="#i-libro"/></svg></span><div><p class="etiqueta">05 · Alfabetización digital</p><h1>Usar la tecnología con criterio</h1><p class="pregunta"><b>Pregunta guía:</b> ¿qué cambia cuando pasamos de usar la tecnología a entenderla?</p></div></header>
   <div class="narracion" data-audio="alfabetizacion" style="--c:var(--tinta)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>La quinta competencia es la alfabetización digital, es decir, usar la tecnología con criterio. Abordamos tres aspectos: los sesgos de los algoritmos, los errores de la inteligencia artificial y la brecha digital, que según el DANE, el 73,9 % de los hogares colombianos tiene internet, pero en zonas rurales baja al 56,9 %, y en el Cauca solo el 15,4 % de quienes navegan usan herramientas de inteligencia artificial.</p></details>
   </div>
   <p>DigComp define la competencia digital como el uso seguro, crítico y responsable de la tecnología para aprender, trabajar y participar en la sociedad <span class="cita">(Vuorikari et al., 2022)</span>. Para nosotros tiene tres frentes.</p>
   <div class="grid g3">
@@ -745,9 +722,8 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
 <!-- ===================== 6 PRÁCTICA ===================== -->
 <section class="pantalla" id="practica" data-titulo="Ponlo en práctica" hidden>
   <header class="cab"><span class="ico" style="--c:var(--azul)"><svg><use href="#i-diana"/></svg></span><div><p class="etiqueta">06 · Ponlo en práctica</p><h1>Un reto real: cinco fuentes en cinco días</h1><p class="pregunta"><b>Pregunta guía:</b> ¿cómo se ven las cinco competencias juntas en un problema de verdad?</p></div></header>
-  <div class="narracion" data-audio="practica" style="--c:var(--azul)">
+  <div class="narracion" data-audio="practica" style="--c:var(--azul)" hidden>
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>Ahora, todo junto en un reto real. Para nuestro proyecto integrador, un sistema inteligente para analizar datos académicos, necesitamos cinco fuentes confiables en cinco días. Día uno, planear; día dos, buscar; día tres, filtrar; día cuatro, dar sentido, y día cinco, compartir. Marca cada día cuando lo cumplas y mira el semáforo: verde si vas al día, amarillo si vas un día atrasado y rojo si son dos o más. Si se cae un bloque, se reprograma en cuarenta y ocho horas.</p></details>
   </div>
   <p>Para el proyecto integrador "Sistema inteligente para analizar datos académicos de estudiantes" necesitamos un estado del arte con cinco fuentes confiables. Los tres trabajamos, así que solo hay bloques cortos. Marca cada día cuando lo cumplas y mira el semáforo.</p>
   <div class="dias" data-act="planificador">
@@ -770,10 +746,9 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   <header class="cab"><span class="ico" style="--c:var(--naranja);--n:var(--tinta)"><svg><use href="#i-robot"/></svg></span><div><p class="etiqueta">07 · Uso de IA</p><h1>Qué hizo la IA y qué hicimos nosotros</h1><p class="pregunta"><b>Pregunta guía:</b> ¿cómo usamos la IA sin dejar de pensar nosotros?</p></div></header>
   <div class="narracion" data-audio="ia" style="--c:var(--naranja);--n:var(--tinta)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>Para desarrollar nuestra guía utilizamos inteligencia artificial. Trabajamos con Claude, de Anthropic, para organizar la guía, redactar los primeros textos y generar el código inicial. Después, nuestro equipo verificó las fuentes y cifras, probó las búsquedas, eliminó herramientas innecesarias y adaptó el contenido. Cabe mencionar que la IA nos ayudó a comenzar, pero el criterio y las decisiones fueron nuestras.</p></details>
   </div>
   <div class="ficha">
-    <div><span>Herramienta</span><b>Claude Opus 5.5 (Anthropic)</b></div>
+    <div><span>Herramienta</span><b>Claude Opus 4.6 (Anthropic)</b></div>
     <div><span>Acceso</span><b>claude.ai (web) y Google Antigravity</b></div>
     <div><span>Fecha</span><b>10 al 15 de diciembre de 2026</b></div>
     <div><span>Para qué</span><b>Borrador de estructura, textos y código de la guía web</b></div>
@@ -832,16 +807,16 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   <header class="cab"><span class="ico" style="--c:var(--verde)"><svg><use href="#i-gente"/></svg></span><div><p class="etiqueta">08 · El equipo y el tiempo</p><h1>Roles claros y canales separados</h1><p class="pregunta"><b>Pregunta guía:</b> ¿quién hizo qué y cómo nos coordinamos?</p></div></header>
   <div class="narracion" data-audio="equipo" style="--c:var(--verde)">
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>Nuestro equipo está conformado por tres integrantes: Jhon, que es el curador de contenidos, quien busca, selecciona, valida fuentes y arma las referencias; Sebastian, quien diseñó la interfaz y desarrolló esta guía web; y yo, Yulisa, quien escribió y narró el guion y editó el audio. Nos coordinamos por tres canales, y cada aporte quedó registrado en Miro con el nombre de cada quien y de quién hizo cada apartado.</p></details>
   </div>
   <div class="grid g3">
     <div class="tarjeta rol"><div class="top"><img class="avatar" style="--c:var(--azul);--t:72px" data-av="jhon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Avatar de Jhon"><h3>Curador de contenidos</h3></div><span class="nom">Jhon Freeider Ordoñez Troyano</span><p style="margin:0">Busca, selecciona y valida las fuentes, y arma las referencias APA.</p><p class="porque">Por su fortaleza: no se queda con dudas, busca hasta encontrar.</p></div>
     <div class="tarjeta rol"><div class="top"><img class="avatar" style="--c:var(--verde);--t:72px" data-av="sebas" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Avatar de Sebastian"><h3>Diseñador de interfaz y desarrollo web</h3></div><span class="nom">Jhoan Sebastian Ordoñez Campo</span><p style="margin:0">Estructura visual, navegación e interactividad de la guía web en HTML, CSS y JavaScript, y su publicación en GitHub Pages. Bocetos de apoyo en Canva.</p><p class="porque">Por su fortaleza: sabe de HCI y diseño de interfaces.</p></div>
-    <div class="tarjeta rol"><div class="top"><img class="avatar" style="--c:var(--naranja);--t:72px" data-av="yulisa" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Avatar de Yulisa"><h3>Narradora y editora de audio</h3></div><span class="nom">Yulisa Muñoz Campo</span><p style="margin:0">Guion, narración y edición del audio de cada pantalla, y coherencia del mensaje.</p><p class="porque">Por su fortaleza: es fonoaudióloga, conoce la voz y la comunicación oral.</p></div>
+    <div class="tarjeta rol"><div class="top"><img class="avatar" style="--c:var(--naranja);--t:72px" data-av="yulisa" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Avatar de Yulisa"><h3>Creadora del guion, narradora y editora de audio</h3></div><span class="nom">Yulisa Muñoz Campo</span><p style="margin:0">Guion, narración y edición del audio de cada pantalla, y coherencia del mensaje.</p><p class="porque">Por su fortaleza: es fonoaudióloga, conoce la voz y la comunicación oral.</p></div>
   </div>
   <div class="tarjeta" style="margin-top:16px">
     <h3>Cómo nos comunicamos</h3>
     <p style="display:flex;flex-wrap:wrap;gap:8px"><a class="chip" href="#/comunicacion" style="background:var(--t-azul)">Operativo · WhatsApp</a><a class="chip" href="#/comunicacion" style="background:var(--t-azul)">Estratégico · reunión del domingo</a><a class="chip" href="#/comunicacion" style="background:var(--t-azul)">Registro · Miro y Drive</a></p>
+    <p style="margin:0 0 .8rem"><b>Regla de los cinco mensajes:</b> si un tema pasa de cinco mensajes en WhatsApp sin acuerdo, se lleva a la reunión del domingo y lo que se decide queda anotado en Miro.</p>
     <p style="margin:0 0 .8rem"><b>Seguimiento de aportes:</b> cada tarjeta de Miro lleva el nombre de quien la hizo y se mueve al cerrar cada bloque. Antes de dar algo por terminado, otro compañero lo revisa.</p>
     <p style="margin:0"><b>Producto final:</b> una guía web en HTML, CSS y JavaScript publicada en GitHub Pages, como herramienta equivalente a Canva o Genially. Canva quedó como apoyo para bocetos y recursos gráficos.</p>
   </div>
@@ -851,11 +826,10 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
 <!-- ===================== 8.1 TIEMPO ===================== -->
 <section class="pantalla" id="tiempo" data-titulo="Gestión del tiempo" hidden>
   <header class="cab"><span class="ico" style="--c:var(--verde)"><svg><use href="#i-reloj"/></svg></span><div><p class="etiqueta">08.1 · El equipo y el tiempo</p><h1>Aplicamos el protocolo de tiempo</h1><p class="pregunta"><b>Pregunta guía:</b> ¿cómo usamos lo que acordamos la semana pasada para hacer esta guía?</p></div></header>
-  <div class="narracion" data-audio="tiempo" style="--c:var(--verde)">
+  <div class="narracion" data-audio="tiempo" style="--c:var(--verde)" hidden>
     <div class="reproductor" role="group" aria-label="Narración de la pantalla"></div>
-    <details class="guion"><summary>Guion de la narración · transcripción</summary><p>Para hacer esta guía aplicamos el protocolo de tiempo que acordamos la semana pasada. Repartimos el trabajo en cinco días, con bloques de cuarenta y cinco o veinticinco minutos en Google Calendar, y cada domingo revisamos el semáforo. Cumplimos las cinco metas, pero no sin ajustes: el día cuatro un cambio de turno me quitó el bloque de grabación. Lo reprogramamos para el comodín del sábado y, mientras tanto, Sebastian adelantó el reproductor en la página. Así llegamos a la entrega sin mover la fecha.</p></details>
   </div>
-  <div class="nota" style="background:var(--verde)"><b>Meta de la semana:</b> la guía web publicada en GitHub Pages y narrada en 5 a 8 minutos antes de la entrega.</div>
+  <div class="nota" style="background:var(--verde)"><b>Meta de la semana:</b> la guía web publicada en GitHub Pages y narrada en máximo 5 minutos antes de la entrega.</div>
   <div class="grid g2" style="margin-top:16px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
     <div>
       <div class="tabla-wrap"><table class="tabla">
@@ -870,13 +844,13 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
       </table></div>
       <p class="suave" style="margin:12px 0 8px">Bloques de 45 o 25 minutos en Google Calendar. Cada domingo revisamos el semáforo:</p>
       <p style="display:flex;flex-wrap:wrap;gap:8px;margin:0"><span class="chip"><i style="width:14px;height:14px;border-radius:50%;background:var(--verde)"></i>Al día</span><span class="chip"><i style="width:14px;height:14px;border-radius:50%;background:var(--amarillo)"></i>Un bloque atrasado</span><span class="chip"><i style="width:14px;height:14px;border-radius:50%;background:var(--rojo)"></i>Dos o más: avisamos y replanteamos</span></p>
-      <div class="tarjeta fila-ico" style="margin-top:14px;background:var(--t-verde);border-color:var(--t-verde)"><span class="circ" style="--tc:var(--verde);--cc:#fff;width:34px;height:34px"><svg style="width:18px;height:18px"><use href="#i-check"/></svg></span><p style="margin:0;font-size:15px"><b>* Ajuste que aplicamos esta semana:</b> el D4 un cambio de turno laboral le quitó a Yulisa el bloque de grabación y el semáforo pasó a amarillo. Ese mismo día movimos la grabación al comodín del sábado, dentro de las 48 horas del protocolo, y Sebastian adelantó el reproductor y los guiones en la página. El D5 se cumplió sin mover la entrega.</p></div>
+      <div class="tarjeta fila-ico" style="margin-top:14px;background:var(--t-verde);border-color:var(--t-verde)"><span class="circ" style="--tc:var(--verde);--cc:#fff;width:34px;height:34px"><svg style="width:18px;height:18px"><use href="#i-check"/></svg></span><p style="margin:0;font-size:15px"><b>* Ajuste que aplicamos esta semana:</b> el D4 un cambio de turno laboral le quitó a Yulisa el bloque de grabación y el semáforo pasó a amarillo. Ese mismo día movimos la grabación al comodín del sábado, dentro de las 48 horas del protocolo, y Sebastian adelantó el reproductor de audio en la página. El D5 se cumplió sin mover la entrega.</p></div>
     </div>
     <div class="tarjeta">
       <h3>Si algo falla</h3>
       <div class="fila-ico" style="margin:10px 0"><span class="circ" style="--tc:var(--t-naranja);--cc:var(--naranja-t);width:34px;height:34px"><svg style="width:18px;height:18px"><use href="#i-alerta"/></svg></span><p style="margin:0"><b>Perdemos un bloque por turnos de trabajo:</b> se reprograma en 48 horas.</p></div>
       <div class="fila-ico" style="margin:10px 0"><span class="circ" style="--tc:var(--t-naranja);--cc:var(--naranja-t);width:34px;height:34px"><svg style="width:18px;height:18px"><use href="#i-alerta"/></svg></span><p style="margin:0"><b>El audio sale con calidad de llamada, como en nuestro video anterior:</b> grabamos con audífonos con micrófono, en un cuarto cerrado y pantalla por pantalla.</p></div>
-      <div class="fila-ico" style="margin:10px 0 0"><span class="circ" style="--tc:var(--t-naranja);--cc:var(--naranja-t);width:34px;height:34px"><svg style="width:18px;height:18px"><use href="#i-alerta"/></svg></span><p style="margin:0"><b>El recorrido pasa de 8 minutos:</b> recortamos texto en pantalla y lo dejamos en la narración.</p></div>
+      <div class="fila-ico" style="margin:10px 0 0"><span class="circ" style="--tc:var(--t-naranja);--cc:var(--naranja-t);width:34px;height:34px"><svg style="width:18px;height:18px"><use href="#i-alerta"/></svg></span><p style="margin:0"><b>Si el recorrido supera los 5 minutos:</b> recortamos texto en pantalla y ajustamos el ritmo de la narración.</p></div>
     </div>
   </div>
   <div class="quien"><span class="ia"><b>IA</b>propuso el plan por días</span><span class="eq"><b>Equipo</b>lo ajustó a los turnos y marca el semáforo</span></div>
@@ -889,7 +863,6 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
     <h1>Lo que nos llevamos</h1>
     <div class="narracion oscura" data-audio="cierre" style="margin:0 0 22px">
       <div class="reproductor" role="group" aria-label="Narración del cierre"></div>
-      <details class="guion"><summary>Guion de la narración · transcripción</summary><p>Con esta experiencia aprendimos que el aprendizaje autónomo no significa aprender solos, sino saber organizarnos, planear, ejecutar, evaluar, organizar el tiempo, aprovechar las herramientas digitales y trabajar en equipo para alcanzar nuestras metas. Esperamos que esta guía sea muy útil y que las estrategias que compartimos puedan aplicarse en otros procesos de aprendizaje. Muchas gracias por acompañarnos en este recorrido.</p></details>
     </div>
     <div class="grid g3 ideas">
       <div class="tarjeta"><span class="n" style="--c:var(--azul)">1</span>Buscar bien ahorra más tiempo que buscar mucho.</div>
@@ -906,7 +879,7 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
   </div>
   <div class="actividad autoev" data-act="autoev">
     <div class="tit"><span class="chip">Autoevaluación</span><h3 style="margin:0">Revisamos la guía con la rúbrica</h3></div>
-    <label><input type="checkbox"><span><b>Producto multimedial y uso crítico de IA.</b><small>Ocho actividades interactivas y la declaración de IA con prompts, aportes y tabla de validación. <a href="#/ia">Ver ›</a></small></span></label>
+    <label><input type="checkbox"><span><b>Producto multimedial y uso crítico de IA.</b><small>Narración de audio en las pantallas principales, ocho actividades interactivas y declaración de IA con prompts, aportes y tabla de validación. <a href="#/ia">Ver ›</a></small></span></label>
     <label><input type="checkbox"><span><b>Herramientas y curación de contenidos.</b><small>Herramientas justificadas con su límite, bitácora de fuentes, cadena booleana con filtros y lectura lateral. <a href="#/curacion">Ver ›</a></small></span></label>
     <label><input type="checkbox"><span><b>Comunicación efectiva y gestión del tiempo.</b><small>Canales operativo, estratégico y de registro; plan por días, semáforo y ajustes si algo falla. <a href="#/tiempo">Ver ›</a></small></span></label>
     <label><input type="checkbox"><span><b>Alfabetización digital y reflexión crítica.</b><small>Sesgos de las plataformas y de la IA, brecha digital con datos del DANE y el impacto en nuestra profesión. <a href="#/alfabetizacion">Ver ›</a></small></span></label>
@@ -919,7 +892,7 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
 <section class="pantalla" id="referencias" data-titulo="Referencias" hidden>
   <header class="cab"><span class="ico" style="--c:var(--tinta2)"><svg><use href="#i-libro"/></svg></span><div><p class="etiqueta">Referencias</p><h1>Fuentes que consultamos</h1><p class="pregunta">En APA 7, en orden alfabético.</p></div></header>
   <ul class="refs tarjeta">
-    <li>Anthropic. (2026). <i>Claude Opus 5.5</i> [Modelo de lenguaje de gran tamaño]. <a href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></li>
+    <li>Anthropic. (2026). <i>Claude Opus 4.6</i> [Modelo de lenguaje de gran tamaño]. <a href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></li>
     <li>Ayala Franco, E., López Martínez, R. E. y Menéndez Domínguez, V. H. (2021). Modelos predictivos de riesgo académico en carreras de computación con minería de datos educativos. <i>RED. Revista de Educación a Distancia, 21</i>(66), Artículo 1. <a href="https://doi.org/10.6018/red.463561" target="_blank" rel="noopener">https://doi.org/10.6018/red.463561</a></li>
     <li>Canva. (2026). <i>Canva</i> [Software]. <a href="https://www.canva.com" target="_blank" rel="noopener">https://www.canva.com</a></li>
     <li>Congreso de la República de Colombia. (2012, 17 de octubre). <i>Ley Estatutaria 1581 de 2012: Por la cual se dictan disposiciones generales para la protección de datos personales</i>. Diario Oficial n.º 48.587. <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981" target="_blank" rel="noopener">https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981</a></li>
@@ -951,8 +924,8 @@ a.chip:hover { color: var(--tinta); filter: brightness(.97); }
 
 <script>
 // ---------- Audios de la narración (Yulisa) ----------
-// Ruta de cada .mp3 por pantalla. Si un archivo aún no existe, el reproductor
-// muestra "Audio pendiente de subir". Deja "" para no intentar cargarlo.
+// Ruta exacta de los archivos .mp3 disponibles en audio/.
+// Si una pantalla no tiene audio o falla al cargar, su reproductor se oculta.
 const AUDIOS = {
   portada: "audio/portada.mp3",
   porque: "audio/porque.mp3",
@@ -963,10 +936,8 @@ const AUDIOS = {
   busqueda: "audio/busqueda.mp3",
   validar: "audio/validar.mp3",
   alfabetizacion: "audio/alfabetizacion.mp3",
-  practica: "audio/practica.mp3",
   ia: "audio/ia.mp3",
   equipo: "audio/equipo.mp3",
-  tiempo: "audio/tiempo.mp3",
   cierre: "audio/cierre.mp3"
 };
 
@@ -995,34 +966,32 @@ const AUDIOS = {
   $$(".narracion[data-audio]").forEach((caja) => {
     const id = caja.dataset.audio;
     const ruta = AUDIOS[id] || "";
+    if (!ruta) { caja.hidden = true; return; }
+    caja.hidden = false;
     const rep = $(".reproductor", caja);
     rep.innerHTML =
       '<button type="button" class="play" aria-label="Reproducir narración">' + ICO_PLAY + '</button>' +
       '<div class="info"><div class="rotulo"><span class="tit-a">Narración · Yulisa</span>' +
-      '<span class="tiempo"><span class="act">0:00</span> / <span class="tot">0:00</span></span>' +
-      '<span class="pendiente" hidden>Audio pendiente de subir</span></div>' +
+      '<span class="tiempo"><span class="act">0:00</span> / <span class="tot">0:00</span></span></div>' +
       '<input type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso de la narración"></div>' +
       '<select class="vel" aria-label="Velocidad de reproducción"><option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>';
     const btn = $(".play", rep), barra = $("input", rep), vel = $(".vel", rep);
-    const act = $(".act", rep), tot = $(".tot", rep), pend = $(".pendiente", rep);
-    const r = { audio: null, pendiente: false };
+    const act = $(".act", rep), tot = $(".tot", rep);
+    const r = { audio: null, oculto: false };
     reproductores[id] = r;
     const iconoPlay = (sonando) => {
       btn.innerHTML = sonando ? ICO_PAUSA : ICO_PLAY;
       btn.setAttribute("aria-label", sonando ? "Pausar narración" : "Reproducir narración");
     };
-    function marcarPendiente() {
-      r.pendiente = true;
-      caja.classList.add("sin-audio");
-      pend.hidden = false;
-      btn.disabled = true; barra.disabled = true; vel.disabled = true;
-      btn.setAttribute("aria-label", "Audio pendiente de subir");
+    function ocultar() {
+      r.oculto = true;
+      caja.hidden = true;
     }
     function cargar() {
-      if (r.audio || r.pendiente) return r.audio;
+      if (r.audio || r.oculto) return r.audio;
       const a = new Audio();
       a.preload = "metadata";
-      a.addEventListener("error", () => { a.pause(); marcarPendiente(); });
+      a.addEventListener("error", () => { a.pause(); ocultar(); });
       a.addEventListener("loadedmetadata", () => { tot.textContent = fmt(a.duration); });
       a.addEventListener("timeupdate", () => {
         act.textContent = fmt(a.currentTime);
@@ -1037,10 +1006,9 @@ const AUDIOS = {
       return a;
     }
     r.cargar = cargar;
-    if (!ruta) { marcarPendiente(); return; }
     btn.addEventListener("click", () => {
       const a = cargar();
-      if (!a || r.pendiente) return;
+      if (!a || r.oculto) return;
       if (a.paused) { const p = a.play(); if (p && typeof p.catch === "function") p.catch(() => {}); }
       else a.pause();
     });
@@ -1050,7 +1018,7 @@ const AUDIOS = {
     });
     vel.addEventListener("change", () => { if (r.audio) r.audio.playbackRate = Number(vel.value); });
   });
-  // Carga solo los datos del audio de la pantalla visible (duración o aviso de pendiente)
+  // Carga solo los metadatos del audio de la pantalla visible
   const prepararAudio = (id) => { const r = reproductores[id]; if (r && r.cargar) r.cargar(); };
 
   // ---------- Navegación ----------
@@ -1132,10 +1100,10 @@ const AUDIOS = {
     let base = bloques.join(" AND ") + (excluir ? " NOT colegio" : "");
     let google = grupos.map((l) => (l.length > 1 ? "(" + l.join(" OR ") + ")" : l[0])).join(" ") + (excluir ? " -colegio" : "");
     if (!bloques.length) { base = "Marca al menos un término."; google = base; }
-    const resaltar = (s) => esc(s).replace(/\b(AND|OR|NOT)\b/g, '<span class="op-b">$1</span>');
+    const resaltar = (s) => esc(s).replace(/\b(AND|OR|NOT)\b/g, '<span class="op-b">$1</span>').replace(/(^|\s)(-[^\s]+)/g, '$1<span class="op-b">$2</span>');
     $("#c-salida").innerHTML = resaltar(base);
     $("#c-salida-g").innerHTML = resaltar(google);
-    $("#c-scholar").href = "https://scholar.google.com/scholar?as_ylo=2020&q=" + encodeURIComponent(google);
+    $("#c-scholar").href = "https://scholar.google.com/scholar?as_ylo=2020&as_yhi=2026&q=" + encodeURIComponent(google);
     $("#c-scielo").href = "https://search.scielo.org/?lang=es&q=" + encodeURIComponent(base);
     datos.constructor = $$("input", cons).map((x) => x.checked); guardar();
   }
