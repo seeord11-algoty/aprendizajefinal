@@ -1051,6 +1051,7 @@ const TIEMPOS = {
     const guia = $("#dur-guia span");
     if (guia) guia.textContent = "Recorrido guiado · ~" + Math.min(5, Math.max(1, Math.round(totSeg / 60))) + " min";
   }
+  const VEL_BASE = 0.88;
   const reproductores = {};
   function pausarAudios(excepto) {
     Object.values(reproductores).forEach((r) => { if (r.audio && r.audio !== excepto && !r.audio.paused) r.audio.pause(); });
@@ -1071,6 +1072,15 @@ const TIEMPOS = {
     const act = $(".act", rep), tot = $(".tot", rep);
     const r = { audio: null, oculto: false };
     reproductores[id] = r;
+    const aplicarVel = (a) => {
+      if (!a) return;
+      const v = Number(vel.value) * VEL_BASE;
+      a.preservesPitch = true;
+      a.mozPreservesPitch = true;
+      a.webkitPreservesPitch = true;
+      a.defaultPlaybackRate = v;
+      a.playbackRate = v;
+    };
     const iconoPlay = (sonando) => {
       btn.innerHTML = sonando ? ICO_PAUSA : ICO_PLAY;
       btn.setAttribute("aria-label", sonando ? "Pausar narración" : "Reproducir narración");
@@ -1084,16 +1094,16 @@ const TIEMPOS = {
       const a = new Audio();
       a.preload = "metadata";
       a.addEventListener("error", () => { a.pause(); ocultar(); });
-      a.addEventListener("loadedmetadata", () => { tot.textContent = fmt(a.duration); if (isFinite(a.duration) && a.duration > 0) { TIEMPOS[id] = Math.round(a.duration); pintarTiempos(); pintarVistos(); } });
+      a.addEventListener("loadedmetadata", () => { aplicarVel(a); tot.textContent = fmt(a.duration); if (isFinite(a.duration) && a.duration > 0) { TIEMPOS[id] = Math.round(a.duration); pintarTiempos(); pintarVistos(); } });
       a.addEventListener("timeupdate", () => {
         act.textContent = fmt(a.currentTime);
         if (a.duration) barra.value = String(a.currentTime / a.duration * 100);
       });
-      a.addEventListener("play", () => { pausarAudios(a); iconoPlay(true); });
+      a.addEventListener("play", () => { aplicarVel(a); pausarAudios(a); iconoPlay(true); });
       a.addEventListener("pause", () => iconoPlay(false));
       a.addEventListener("ended", () => { iconoPlay(false); barra.value = "0"; a.currentTime = 0; });
       a.src = ruta;
-      a.playbackRate = Number(vel.value);
+      aplicarVel(a);
       r.audio = a;
       return a;
     }
@@ -1101,14 +1111,14 @@ const TIEMPOS = {
     btn.addEventListener("click", () => {
       const a = cargar();
       if (!a || r.oculto) return;
-      if (a.paused) { const p = a.play(); if (p && typeof p.catch === "function") p.catch(() => {}); }
+      if (a.paused) { aplicarVel(a); const p = a.play(); if (p && typeof p.catch === "function") p.catch(() => {}); }
       else a.pause();
     });
     barra.addEventListener("input", () => {
       const a = cargar();
       if (a && a.duration) a.currentTime = Number(barra.value) / 100 * a.duration;
     });
-    vel.addEventListener("change", () => { if (r.audio) r.audio.playbackRate = Number(vel.value); });
+    vel.addEventListener("change", () => aplicarVel(r.audio));
   });
   // Carga solo los metadatos del audio de la pantalla visible
   const prepararAudio = (id) => { const r = reproductores[id]; if (r && r.cargar) r.cargar(); };
