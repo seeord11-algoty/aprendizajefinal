@@ -149,8 +149,8 @@ h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
 a.chip { transition: transform .14s ease, filter .14s ease; }
 a.chip:hover { color: var(--tinta); filter: brightness(.97); transform: translateY(-1px); }
 a.chip:active { transform: scale(0.985); }
-.circ { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none; background: var(--tc, var(--t-gris)); color: var(--cc, var(--tinta)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45); }
-.circ svg { width: 23px; height: 23px; display: block; }
+.circ { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; flex: none; background: var(--tc, var(--t-gris)); background: color-mix(in srgb, var(--cc, var(--tinta2)) 13%, rgba(255, 255, 255, 0.7)); border: 1px solid rgba(195, 204, 191, 0.7); border: 1px solid color-mix(in srgb, var(--cc, var(--tinta2)) 26%, transparent); color: var(--cc, var(--tinta)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 3px 10px rgba(22, 35, 59, 0.05); }
+.circ svg { width: 22px; height: 22px; display: block; }
 .fila-ico { display: flex; gap: 14px; align-items: flex-start; }
 .nota { background: var(--tinta); color: #E6EAF3; border-radius: var(--r); padding: 18px 22px; box-shadow: 0 8px 22px rgba(22, 35, 59, 0.12); }
 .nota b { color: #fff; }
@@ -202,7 +202,9 @@ a.chip:active { transform: scale(0.985); }
 .op { text-align: left; border: 1.5px solid var(--linea); background: rgba(255, 255, 255, 0.86); border-radius: 12px; padding: 12px 14px; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; transition: border-color .15s ease, transform .14s ease, box-shadow .15s ease, background .15s ease; }
 .op:hover { border-color: var(--tinta2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(22, 35, 59, 0.06); }
 .op:active { transform: scale(0.985); }
-.op .letra { width: 30px; height: 30px; border-radius: 50%; background: var(--tinta2); color: #fff; font-weight: 800; display: grid; place-items: center; flex: none; }
+.op .letra { width: 30px; height: 30px; border-radius: 10px; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--tinta2) 13%, rgba(255, 255, 255, 0.72)); border: 1px solid color-mix(in srgb, var(--tinta2) 28%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); color: var(--tinta); font-weight: 800; display: grid; place-items: center; flex: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.op.bien .letra { background: var(--verde); border-color: transparent; color: #fff; }
+.op.mal .letra { background: var(--naranja); border-color: transparent; color: var(--tinta); }
 .op code, .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 14.5px; }
 .op.bien { border-color: var(--verde); background: var(--t-verde); }
 .op.mal { border-color: var(--naranja); background: var(--t-naranja); }
@@ -270,10 +272,13 @@ a.chip:active { transform: scale(0.985); }
 .card-i:hover .ir-acc .flecha { transform: translateX(3px); }
 
 /* ---------- Pantallas específicas ---------- */
-.mapa-dc .fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--t-gris); align-items: center; }
+.mapa-dc .fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px; padding: 11px 0; border-top: 1px solid rgba(195, 204, 191, 0.55); align-items: center; }
 .mapa-dc .fila:first-of-type { border-top: 0; }
 .mapa-dc .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.mapa-dc .chip i { width: 20px; height: 20px; border-radius: 6px; background: var(--c); color: var(--n, #fff); font-style: normal; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.mapa-dc .chip { padding: 4px 12px 4px 5px; gap: 7px; background: rgba(255, 255, 255, 0.68); background: color-mix(in srgb, var(--c, var(--tinta2)) 8%, rgba(255, 255, 255, 0.7)); border: 1px solid rgba(195, 204, 191, 0.75); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 24%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 2px 8px rgba(22, 35, 59, 0.04); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--tinta); transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .14s ease; }
+.mapa-dc .chip:hover { background: rgba(255, 255, 255, 0.9); border-color: color-mix(in srgb, var(--c, var(--tinta2)) 46%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(22, 35, 59, 0.07); color: var(--tinta); filter: none; }
+.mapa-dc .chip i { width: 22px; height: 22px; border-radius: 7px; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--c, var(--tinta2)) 15%, rgba(255, 255, 255, 0.68)); border: 1px solid color-mix(in srgb, var(--c, var(--tinta2)) 32%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); color: var(--ct, var(--c, var(--tinta))); font-style: normal; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; display: grid; place-items: center; transition: background .16s ease, border-color .16s ease, color .16s ease; }
+.mapa-dc .chip:hover i { background: var(--c, var(--tinta)); border-color: transparent; color: var(--n, #fff); }
 .burbuja { background: var(--t-azul); border-radius: 18px 18px 18px 4px; padding: 14px 18px; }
 .burbuja .de { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 700; color: var(--tinta2); margin-bottom: 6px; }
 .partes { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
@@ -284,7 +289,7 @@ a.chip:active { transform: scale(0.985); }
 .herr .lim { margin-top: auto; font-size: 14.5px; color: var(--tinta2); border-top: 1px dashed var(--linea); padding-top: 8px; }
 .pasos4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: paso; }
 .pasos4 .tarjeta { position: relative; }
-.pasos4 .tarjeta::before { counter-increment: paso; content: counter(paso); width: 40px; height: 40px; border-radius: 12px; background: var(--tinta2); color: #fff; display: grid; place-items: center; font: 800 18px "Bricolage Grotesque", sans-serif; margin-bottom: 10px; }
+.pasos4 .tarjeta::before { counter-increment: paso; content: counter(paso); width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--tinta2) 14%, rgba(255, 255, 255, 0.72)); border: 1px solid color-mix(in srgb, var(--tinta2) 30%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 4px 10px rgba(22, 35, 59, 0.05); color: var(--tinta2); display: grid; place-items: center; font: 800 17px "Bricolage Grotesque", sans-serif; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
 .pasos4 em { display: block; font-size: 14px; color: var(--tinta2); margin-bottom: 6px; }
 .cadena { background: var(--tinta); color: #fff; border-radius: 14px; padding: 16px 18px; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 15px; line-height: 1.6; word-break: break-word; }
 .cadena .op-b { color: #FFB08A; font-weight: 700; }
@@ -309,7 +314,8 @@ a.chip:active { transform: scale(0.985); }
 .dias { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; position: relative; }
 .dia { background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(12px) saturate(115%); -webkit-backdrop-filter: blur(12px) saturate(115%); border: 1px solid rgba(195, 204, 191, 0.75); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 8px 20px rgba(22, 35, 59, 0.05); border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; gap: 8px; transition: border-color .16s ease, background .16s ease; }
 .dia.hecho { border-color: var(--verde); background: rgba(243, 250, 247, 0.9); }
-.dia .d { width: 40px; height: 40px; border-radius: 12px; background: var(--azul); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.dia .d { width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--azul) 14%, rgba(255, 255, 255, 0.72)); border: 1px solid color-mix(in srgb, var(--azul) 30%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 4px 10px rgba(22, 35, 59, 0.05); color: var(--azul); display: grid; place-items: center; font-weight: 800; font-variant-numeric: tabular-nums; transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
+.dia.hecho .d { background: var(--verde); border-color: transparent; color: #fff; box-shadow: 0 4px 10px color-mix(in srgb, var(--verde) 28%, transparent); }
 .dia h3 { font-size: 17px; margin: 0; }
 .dia p { font-size: 14.5px; margin: 0; }
 .dia .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
@@ -326,7 +332,7 @@ a.chip:active { transform: scale(0.985); }
 .ficha b { font-size: 15.5px; }
 .prompts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: pr; }
 .prompts li { background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(195, 204, 191, 0.78); border-radius: 12px; padding: 10px 14px 10px 46px; position: relative; font-size: 15.5px; }
-.prompts li::before { counter-increment: pr; content: counter(pr); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 8px; background: var(--naranja); color: var(--tinta); font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+.prompts li::before { counter-increment: pr; content: counter(pr); position: absolute; left: 11px; top: 10px; width: 25px; height: 25px; border-radius: 8px; background: rgba(255, 255, 255, 0.74); background: color-mix(in srgb, var(--naranja) 15%, rgba(255, 255, 255, 0.72)); border: 1px solid color-mix(in srgb, var(--naranja) 32%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82); color: var(--naranja-t); font-weight: 800; font-size: 12.5px; font-variant-numeric: tabular-nums; display: grid; place-items: center; }
 .prompts q { font-style: italic; }
 .prompts small { color: var(--tinta2); }
 .lista { margin: 0; padding-left: 20px; }
@@ -337,7 +343,7 @@ a.chip:active { transform: scale(0.985); }
 .rol .nom { font-size: 14.5px; font-weight: 700; color: var(--tinta2); }
 .rol .porque { font-size: 14.5px; font-style: italic; color: var(--tinta2); margin-top: auto; }
 .ideas .tarjeta { background: rgba(249, 250, 246, 0.74); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-color: rgba(195, 204, 191, 0.78); color: var(--tinta); font: 700 19px/1.3 "Bricolage Grotesque", sans-serif; }
-.ideas .n { width: 40px; height: 40px; border-radius: 12px; background: var(--c); color: var(--n, #fff); display: grid; place-items: center; margin-bottom: 12px; font-size: 17px; }
+.ideas .n { width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, 0.72); background: color-mix(in srgb, var(--c) 14%, rgba(255, 255, 255, 0.72)); border: 1px solid color-mix(in srgb, var(--c) 32%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 4px 10px rgba(22, 35, 59, 0.05); color: var(--ct, var(--c)); display: grid; place-items: center; margin-bottom: 12px; font-size: 17px; font-variant-numeric: tabular-nums; }
 .cierre { background: radial-gradient(500px 300px at 94% 8%, rgba(220, 233, 248, 0.45), transparent 65%), radial-gradient(460px 260px at 6% 94%, rgba(252, 230, 220, 0.42), transparent 65%), rgba(255, 255, 255, 0.78); backdrop-filter: blur(14px) saturate(115%); -webkit-backdrop-filter: blur(14px) saturate(115%); color: var(--tinta); border: 1px solid rgba(195, 204, 191, 0.78); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84), 0 12px 32px rgba(22, 35, 59, 0.08); border-radius: 24px; padding: clamp(24px, 4vw, 44px); }
 .cierre h1 { color: var(--tinta); font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin-bottom: 20px; }
 .cierre .preg { color: var(--tinta2); font-size: 20px; font-weight: 600; margin: 22px 0 0; }
@@ -402,7 +408,7 @@ a.chip:active { transform: scale(0.985); }
   .pie-nav { background: var(--papel); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .tarjeta, .actividad, .card-i, .dia, .ficha div, .prompts li, .semaforo .luz, .portada, .cierre, .btn-enfoque { background: var(--blanco); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .reproductor, .ruta-port, .ideas .tarjeta { background: var(--hoja); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .nav .ico-nav, .nav .num, .nav .num.sub, .card-i .ico-card, .extras .card-i .circ, .cab .ico, .ruta-port .num { background: var(--hoja); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav .ico-nav, .nav .num, .nav .num.sub, .card-i .ico-card, .extras .card-i .circ, .cab .ico, .ruta-port .num, .circ, .mapa-dc .chip, .mapa-dc .chip i, .pasos4 .tarjeta::before, .dia .d, .prompts li::before, .ideas .n, .op .letra { background: var(--hoja); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .nav a[aria-current="page"] .ico-nav, .nav a[aria-current="page"] .num, .nav a[aria-current="page"] .num.sub { background: var(--c, var(--tinta)); }
   .tabla, .tabla-wrap { background: var(--blanco); }
   .toast { background: var(--tinta); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -416,7 +422,7 @@ a.chip:active { transform: scale(0.985); }
   .lateral, .pie-nav, .barra-movil, .velo, .saltar, .prog-movil, .btn-enfoque, .toast, .pie-lat { display: none !important; }
   .app, body.enfoque .app { display: block; }
   .contenido { padding: 0; max-width: none; }
-  .tarjeta, .actividad, .portada, .cierre, .ruta-port, .ideas .tarjeta, .card-i, .dia, .ficha div, .prompts li, .tabla-wrap, .cab .ico, .card-i .ico-card, .extras .card-i .circ, .ruta-port .num { background: #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
+  .tarjeta, .actividad, .portada, .cierre, .ruta-port, .ideas .tarjeta, .card-i, .dia, .ficha div, .prompts li, .tabla-wrap, .cab .ico, .card-i .ico-card, .extras .card-i .circ, .ruta-port .num, .circ, .mapa-dc .chip { background: #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
   .pantalla[hidden] { display: block !important; }
   .pantalla { break-after: page; animation: none !important; }
   .pantalla:last-of-type { break-after: auto; }
@@ -585,7 +591,7 @@ a.chip:active { transform: scale(0.985); }
       <p class="suave">El marco europeo de competencia digital (Vuorikari et al., 2022) nos sirvió para no inventarnos qué es "ser competente" en lo digital. Así se conecta con la guía:</p>
       <div class="fila"><b>Información y datos</b><span class="chips"><a class="chip" href="#/curacion" style="--c:var(--tinta2)"><i>4</i>Curación</a><a class="chip" href="#/alfabetizacion" style="--c:var(--tinta)"><i>5</i>Alfabetización</a></span></div>
       <div class="fila"><b>Comunicación y colaboración</b><span class="chips"><a class="chip" href="#/comunicacion" style="--c:var(--azul)"><i>1</i>Comunicación</a><a class="chip" href="#/plataformas" style="--c:var(--verde)"><i>3</i>Plataformas</a></span></div>
-      <div class="fila"><b>Creación de contenidos</b><span class="chips"><a class="chip" href="#/herramientas" style="--c:var(--naranja);--n:var(--tinta)"><i>2</i>Herramientas</a></span></div>
+      <div class="fila"><b>Creación de contenidos</b><span class="chips"><a class="chip" href="#/herramientas" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)"><i>2</i>Herramientas</a></span></div>
       <div class="fila"><b>Seguridad</b><span class="chips"><a class="chip" href="#/alfabetizacion" style="--c:var(--tinta)"><i>5</i>Alfabetización</a></span></div>
       <div class="fila"><b>Resolución de problemas</b><span class="chips"><a class="chip" href="#/practica" style="--c:var(--azul)"><i>6</i>Ponlo en práctica</a></span></div>
     </div>
@@ -593,8 +599,8 @@ a.chip:active { transform: scale(0.985); }
   <h2 class="sub">Cómo usar esta guía</h2>
   <div class="grid g3">
     <div class="tarjeta fila-ico"><span class="circ"><svg><use href="#i-ruta"/></svg></span><div><h3>Muévete libre</h3><p class="suave" style="margin:0">Usa el índice de la izquierda, los botones de abajo o las flechas del teclado.</p></div></div>
-    <div class="tarjeta fila-ico"><span class="circ" style="--tc:var(--t-naranja)"><svg><use href="#i-diana"/></svg></span><div><h3>Haz las actividades</h3><p class="suave" style="margin:0">Cada sección tiene una práctica corta. Tu avance se guarda en este navegador.</p></div></div>
-    <div class="tarjeta fila-ico"><span class="circ" style="--tc:var(--t-verde)"><svg><use href="#i-check"/></svg></span><div><h3>Mira quién hizo qué</h3><p class="suave" style="margin:0">Abajo de cada pantalla hay dos etiquetas: lo que hizo la IA y lo que hicimos o verificamos nosotros.</p></div></div>
+    <div class="tarjeta fila-ico"><span class="circ" style="--tc:var(--t-naranja);--cc:var(--naranja-t)"><svg><use href="#i-diana"/></svg></span><div><h3>Haz las actividades</h3><p class="suave" style="margin:0">Cada sección tiene una práctica corta. Tu avance se guarda en este navegador.</p></div></div>
+    <div class="tarjeta fila-ico"><span class="circ" style="--tc:var(--t-verde);--cc:var(--verde)"><svg><use href="#i-check"/></svg></span><div><h3>Mira quién hizo qué</h3><p class="suave" style="margin:0">Abajo de cada pantalla hay dos etiquetas: lo que hizo la IA y lo que hicimos o verificamos nosotros.</p></div></div>
   </div>
   <div class="quien"><span class="ia"><b>IA</b>redactó el borrador y propuso la relación con DigComp</span><span class="eq"><b>Equipo</b>revisó el marco en la publicación original y lo conectó con nuestras guías anteriores</span></div>
 </section>
@@ -667,10 +673,10 @@ a.chip:active { transform: scale(0.985); }
     <div class="tarjeta" style="border-color:var(--verde)"><b>Plataforma:</b> entorno donde se juntan personas, contenidos y servicios, como el aula virtual del curso.</div>
   </div>
   <div class="grid g4" style="margin-top:16px">
-    <div class="tarjeta"><span class="circ" style="--tc:var(--verde);--cc:#fff"><svg><use href="#i-foco"/></svg></span><h3 style="margin-top:10px">Aula virtual</h3><p class="suave" style="font-weight:700;margin:0 0 4px">Moodle del curso</p><p style="margin:0">Entregas, foros y calendario de la materia.</p></div>
-    <div class="tarjeta"><span class="circ" style="--tc:var(--verde);--cc:#fff"><svg><use href="#i-libro"/></svg></span><h3 style="margin-top:10px">Repositorios académicos</h3><p class="suave" style="font-weight:700;margin:0 0 4px">SciELO y Redalyc</p><p style="margin:0">Revistas revisadas por pares, en acceso abierto.</p></div>
-    <div class="tarjeta"><span class="circ" style="--tc:var(--verde);--cc:#fff"><svg><use href="#i-carpeta"/></svg></span><h3 style="margin-top:10px">Nube colaborativa</h3><p class="suave" style="font-weight:700;margin:0 0 4px">Google Drive</p><p style="margin:0">Archivos del equipo con permisos e historial.</p></div>
-    <div class="tarjeta"><span class="circ" style="--tc:var(--verde);--cc:#fff"><svg><use href="#i-video"/></svg></span><h3 style="margin-top:10px">Comunidades y video</h3><p class="suave" style="font-weight:700;margin:0 0 4px">YouTube y GitHub</p><p style="margin:0">Tutoriales y código sin revisión previa: hay que verificar.</p></div>
+    <div class="tarjeta"><span class="circ" style="--tc:var(--t-verde);--cc:var(--verde)"><svg><use href="#i-foco"/></svg></span><h3 style="margin-top:10px">Aula virtual</h3><p class="suave" style="font-weight:700;margin:0 0 4px">Moodle del curso</p><p style="margin:0">Entregas, foros y calendario de la materia.</p></div>
+    <div class="tarjeta"><span class="circ" style="--tc:var(--t-verde);--cc:var(--verde)"><svg><use href="#i-libro"/></svg></span><h3 style="margin-top:10px">Repositorios académicos</h3><p class="suave" style="font-weight:700;margin:0 0 4px">SciELO y Redalyc</p><p style="margin:0">Revistas revisadas por pares, en acceso abierto.</p></div>
+    <div class="tarjeta"><span class="circ" style="--tc:var(--t-verde);--cc:var(--verde)"><svg><use href="#i-carpeta"/></svg></span><h3 style="margin-top:10px">Nube colaborativa</h3><p class="suave" style="font-weight:700;margin:0 0 4px">Google Drive</p><p style="margin:0">Archivos del equipo con permisos e historial.</p></div>
+    <div class="tarjeta"><span class="circ" style="--tc:var(--t-verde);--cc:var(--verde)"><svg><use href="#i-video"/></svg></span><h3 style="margin-top:10px">Comunidades y video</h3><p class="suave" style="font-weight:700;margin:0 0 4px">YouTube y GitHub</p><p style="margin:0">Tutoriales y código sin revisión previa: hay que verificar.</p></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="tarjeta fila-ico"><span class="circ" style="--tc:var(--t-verde);--cc:var(--verde)"><svg><use href="#i-check"/></svg></span><div><h3>A favor</h3><p style="margin:0">Acceso a cualquier hora y desde el celular. Los tres trabajamos al tiempo sobre el mismo archivo.</p></div></div>
@@ -995,7 +1001,7 @@ a.chip:active { transform: scale(0.985); }
       </table></div>
       <p class="suave" style="margin:12px 0 8px">Bloques de 45 o 25 minutos en Google Calendar. Cada domingo revisamos el semáforo:</p>
       <p style="display:flex;flex-wrap:wrap;gap:8px;margin:0"><span class="chip"><i style="width:14px;height:14px;border-radius:50%;background:var(--verde)"></i>Al día</span><span class="chip"><i style="width:14px;height:14px;border-radius:50%;background:var(--amarillo)"></i>Un bloque atrasado</span><span class="chip"><i style="width:14px;height:14px;border-radius:50%;background:var(--rojo)"></i>Dos o más: avisamos y replanteamos</span></p>
-      <div class="tarjeta fila-ico" style="margin-top:14px;background:var(--t-verde);border-color:var(--t-verde)"><span class="circ" style="--tc:var(--verde);--cc:#fff;width:34px;height:34px"><svg style="width:18px;height:18px"><use href="#i-check"/></svg></span><p style="margin:0;font-size:15px"><b>* Ajuste que aplicamos esta semana:</b> el D4 un cambio de turno laboral le quitó a Yulisa el bloque de grabación y el semáforo pasó a amarillo. Ese mismo día movimos la grabación al comodín del sábado, dentro de las 48 horas del protocolo, y Sebastian adelantó el reproductor de audio en la página. El D5 se cumplió sin mover la entrega.</p></div>
+      <div class="tarjeta fila-ico" style="margin-top:14px;background:var(--t-verde);border-color:var(--t-verde)"><span class="circ" style="--tc:var(--t-verde);--cc:var(--verde);width:34px;height:34px"><svg style="width:18px;height:18px"><use href="#i-check"/></svg></span><p style="margin:0;font-size:15px"><b>* Ajuste que aplicamos esta semana:</b> el D4 un cambio de turno laboral le quitó a Yulisa el bloque de grabación y el semáforo pasó a amarillo. Ese mismo día movimos la grabación al comodín del sábado, dentro de las 48 horas del protocolo, y Sebastian adelantó el reproductor de audio en la página. El D5 se cumplió sin mover la entrega.</p></div>
     </div>
     <div class="tarjeta">
       <h3>Si algo falla</h3>
@@ -1017,7 +1023,7 @@ a.chip:active { transform: scale(0.985); }
     </div>
     <div class="grid g3 ideas">
       <div class="tarjeta"><span class="n" style="--c:var(--azul)">1</span>Buscar bien ahorra más tiempo que buscar mucho.</div>
-      <div class="tarjeta"><span class="n" style="--c:var(--naranja);--n:var(--tinta)">2</span>La IA acelera el borrador. El criterio sigue siendo nuestro.</div>
+      <div class="tarjeta"><span class="n" style="--c:var(--naranja);--ct:var(--naranja-t);--n:var(--tinta)">2</span>La IA acelera el borrador. El criterio sigue siendo nuestro.</div>
       <div class="tarjeta"><span class="n" style="--c:var(--verde)">3</span>Ser competente en lo digital también es cuidar los datos de otros.</div>
     </div>
     <p class="preg">¿Y tú? ¿Qué competencia vas a practicar esta semana?</p>
